@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Flipside • a Hedgehog and Pig Friends™ game</title>
-    <meta name="description" content="Play Flipside (Classic and Cubewalker) right in your browser — a turn-based tactics game from Hedgehog and Pig Friends™. Get Flipside for Android on Google Play: totally free, no ads, and it has a story!">
+    <meta name="description" content="Play Flipside (Classic and Cubewalker) right in your browser — a turn-based tactics game from Hedgehog and Pig Friends™, starring Hitomi the Hedgey Hog (Hedgey Wizard) and Grön the Pig. Get Flipside for Android on Google Play: totally free, no ads, and it has a story!">
     <link rel="canonical" href="https://game.hedgehogandpigfriends.com/">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -12,14 +12,14 @@
     <meta property="og:url" content="https://game.hedgehogandpigfriends.com/">
     <meta property="og:site_name" content="Hedgehog and Pig Friends™">
     <meta property="og:title" content="Flipside • a Hedgehog and Pig Friends™ game">
-    <meta property="og:description" content="Play Flipside (Classic and Cubewalker) in your browser! Also available on Google Play for Android: totally free, no ads, and it has a story.">
+    <meta property="og:description" content="Play Flipside (Classic and Cubewalker) in your browser! Starring Hitomi the Hedgey Hog (Hedgey Wizard) and Grön the Pig. Also available on Google Play for Android: totally free, no ads, and it has a story.">
     <meta property="og:image" content="https://game.hedgehogandpigfriends.com/og-image.png">
     <meta property="og:image:type" content="image/png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Flipside • a Hedgehog and Pig Friends™ game">
-    <meta name="twitter:description" content="Play Flipside (Classic and Cubewalker) in your browser! Also on Google Play for Android: totally free, no ads, and it has a story.">
+    <meta name="twitter:description" content="Play Flipside (Classic and Cubewalker) in your browser! Starring Hitomi the Hedgey Hog (Hedgey Wizard) and Grön the Pig. Also on Google Play for Android: totally free, no ads, and it has a story.">
     <meta name="twitter:image" content="https://game.hedgehogandpigfriends.com/og-image.png">
     <link rel="stylesheet" href="styles.css">
 </head>
@@ -29,9 +29,9 @@
         <div class="instructions-card" id="instructions-page-1">
             <h2>How to Play</h2>
             <p><strong>Goal:</strong> Flip every unit to blue (CPU is red).</p>
-            <p><strong>Tanks:</strong> Melee attacks or destroy blocks</p>
-            <p><strong>Wizards:</strong> Range attacks or make blocks</p>
-            <p><strong>Rogues:</strong> Melee and ranged attacks and scale blocks</p>
+            <p><strong>Tanks (Boarbarian):</strong> Melee attacks or destroy blocks</p>
+            <p><strong>Wizards (Hitomi / Hedgey Wizard):</strong> Range attacks or make blocks</p>
+            <p><strong>Rogues (Grön the Pig):</strong> Melee and ranged attacks and scale blocks</p>
             <p><strong>Healers:</strong> Heal allies (cannot heal self)</p>
             <p>Tap a unit, then tap a highlighted tile/target to move or attack.</p>
             <p><strong>Units block:</strong> No moving through units, no shooting through units.</p>
@@ -40,9 +40,9 @@
         </div>
         <div class="instructions-card" id="instructions-page-2" style="display: none;">
             <h2>Unit Classes</h2>
-            <p><strong>Rogue:</strong> Melee + ranged (arrow); can stand on wall cubes.</p>
-            <p><strong>Tank:</strong> Melee; destroys wall cubes.</p>
-            <p><strong>Wizard:</strong> Ranged; creates wall cubes.</p>
+            <p><strong>Rogue (Grön the Pig):</strong> Melee + ranged (arrow); can stand on wall cubes.</p>
+            <p><strong>Tank (Boarbarian):</strong> Melee; destroys wall cubes.</p>
+            <p><strong>Wizard (Hitomi / Hedgey Wizard):</strong> Ranged; creates wall cubes.</p>
             <p><strong>Healer:</strong> Heals allies +10% HP; cannot heal self.</p>
             <div class="tap-hint">tap anywhere</div>
             <div class="instructions-footer"><a href="https://play.google.com/store/apps/details?id=ai.agent1c.flipside" target="_blank" rel="noopener noreferrer">Get Flipside for Android on Google Play</a> (free, no ads, with a story!) • <a href="https://hedgehogandpigfriends.com" target="_blank" rel="noopener noreferrer">Hedgehog and Pig Friends™</a></div>
@@ -183,8 +183,8 @@
         <div class="instructions-card game-mode-card">
             <h2>WELCOME TO THE FLIPSIDE!</h2>
             <div class="game-mode-characters">
-                <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hedgey Wizard" class="game-mode-sprite" draggable="false">
-                <img src="https://decentricity.github.io/roguepig_color.png" alt="Rogue Pig" class="game-mode-sprite" draggable="false">
+                <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hitomi, Hedgey Wizard" class="game-mode-sprite" draggable="false">
+                <img src="https://decentricity.github.io/roguepig_color.png" alt="Grön the Pig" class="game-mode-sprite" draggable="false">
                 <img src="https://decentricity.github.io/boarbarian_color.png" alt="Boarbarian" class="game-mode-sprite" draggable="false">
             </div>
             <p class="game-mode-subtitle">Which game mode would you prefer?</p>
@@ -228,11 +228,11 @@
             
             <!-- QR Code Display with Character Images -->
             <div id="invite-qr-container" style="display:flex; justify-content:center; align-items:center; margin-bottom:16px; gap:12px;">
-                <img src="https://decentricity.github.io/roguepig_color.png" alt="Rogue Pig" style="width:60px; height:60px; image-rendering:pixelated; object-fit:contain;">
+                <img src="https://decentricity.github.io/roguepig_color.png" alt="Grön the Pig" style="width:60px; height:60px; image-rendering:pixelated; object-fit:contain;">
                 <div id="invite-qr-code" style="background:#fff; padding:12px; border-radius:8px; display:inline-block;">
                     <canvas id="invite-qr-canvas" width="200" height="200"></canvas>
                 </div>
-                <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hedgey Wizard" style="width:60px; height:60px; image-rendering:pixelated; object-fit:contain;">
+                <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hitomi, Hedgey Wizard" style="width:60px; height:60px; image-rendering:pixelated; object-fit:contain;">
             </div>
             <div style="font-size:11px; opacity:.7; text-align:center; margin-bottom:12px;">☝️ player 2 can scan this QR code</div>
             
