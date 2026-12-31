@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cube Walker - The Architect's Grimoire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Crimson Pro', Georgia, serif;
+            background: #f5f0e6;
+            color: #1a1a1a;
+            line-height: 1.8;
+            padding: 40px 20px;
+            background-image: 
+                url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        /* Storybook header */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background: linear-gradient(135deg, #e8dcc8 0%, #f5f0e6 50%, #e8dcc8 100%);
+            border: 3px solid #1a1a1a;
+            border-radius: 4px;
+            box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+        
+        header::before {
+            content: '📜';
+            font-size: 48px;
+            display: block;
+            margin-bottom: 16px;
+        }
+        
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 56px;
+            color: #1a1a1a;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.1);
+        }
+        
+        .subtitle {
+            font-family: 'Crimson Pro', serif;
+            font-size: 18px;
+            font-style: italic;
+            color: #4a4a4a;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: #3399ff;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.2s;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+        }
+        
+        .back-link:hover {
+            color: #1a1a1a;
+            text-decoration: underline;
+        }
+        
+        /* Chapter sections - storybook style */
+        .chapter {
+            margin-bottom: 48px;
+            background: #faf8f3;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            padding: 32px;
+            box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.12);
+            position: relative;
+        }
+        
+        .chapter::before {
+            content: attr(data-chapter);
+            position: absolute;
+            top: -14px;
+            left: 24px;
+            background: #f5f0e6;
+            padding: 0 12px;
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #666;
+        }
+        
+        h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 36px;
+            color: #1a1a1a;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px dashed #ccc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        h2 .emoji {
+            font-size: 32px;
+        }
+        
+        h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+            color: #3a3a3a;
+            margin: 28px 0 16px 0;
+        }
+        
+        h4 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin: 20px 0 12px 0;
+        }
+        
+        p {
+            font-size: 17px;
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        
+        ul, ol {
+            margin-left: 28px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        li code {
+            background: #e8e0d0;
+            padding: 2px 8px;
+            border-radius: 3px;
+            color: #8b4513;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            border: 1px solid #d4c8b0;
+        }
+        
+        code {
+            background: #e8e0d0;
+            padding: 2px 8px;
+            border-radius: 3px;
+            color: #8b4513;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            border: 1px solid #d4c8b0;
+        }
+        
+        /* File list styling */
+        .file-list {
+            background: linear-gradient(145deg, #fff 0%, #f5f0e6 100%);
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: flex-start;
+            padding: 12px 0;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .file-item:last-child {
+            border-bottom: none;
+        }
+        
+        .file-name {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: bold;
+            color: #3399ff;
+            min-width: 160px;
+            font-size: 14px;
+        }
+        
+        .file-desc {
+            color: #4a4a4a;
+            font-size: 15px;
+        }
+        
+        .file-size {
+            color: #888;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            margin-left: auto;
+            padding-left: 16px;
+        }
+        
+        /* Module table */
+        .module-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .module-table th, .module-table td {
+            padding: 12px;
+            text-align: left;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .module-table th {
+            background: #e8dcc8;
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+        }
+        
+        .module-table td {
+            background: #faf8f3;
+            vertical-align: top;
+        }
+        
+        .module-table code {
+            font-size: 12px;
+            display: inline-block;
+            margin: 2px;
+        }
+        
+        /* Character showcase */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+        
+        .character-card {
+            background: linear-gradient(145deg, #fff 0%, #f5f0e6 100%);
+            border: 2px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .character-card.blue-team {
+            border-color: #3399ff;
+            box-shadow: 3px 3px 0 rgba(51, 153, 255, 0.3);
+        }
+        
+        .character-card.red-team {
+            border-color: #cc3333;
+            box-shadow: 3px 3px 0 rgba(204, 51, 51, 0.3);
+        }
+        
+        .character-image {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            margin-bottom: 12px;
+            image-rendering: pixelated;
+            filter: drop-shadow(2px 2px 2px rgba(0,0,0,0.2));
+        }
+        
+        .character-name {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+        }
+        
+        .character-class {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+            margin-bottom: 12px;
+        }
+        
+        .character-stats {
+            font-size: 13px;
+            text-align: left;
+            background: rgba(0,0,0,0.03);
+            padding: 12px;
+            border-radius: 4px;
+        }
+        
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 4px 0;
+            border-bottom: 1px dotted #ccc;
+        }
+        
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+        
+        .ability-badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 3px 8px;
+            background: #3399ff;
+            color: white;
+            border-radius: 12px;
+            margin: 2px;
+        }
+        
+        .ability-badge.disabled {
+            background: #999;
+            text-decoration: line-through;
+        }
+        
+        /* Class comparison table */
+        .class-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        .class-table th, .class-table td {
+            padding: 12px;
+            text-align: center;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .class-table th {
+            background: #e8dcc8;
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+        }
+        
+        .class-table td {
+            background: #faf8f3;
+        }
+        
+        .class-table .yes {
+            color: #228b22;
+            font-weight: bold;
+        }
+        
+        .class-table .no {
+            color: #cc3333;
+        }
+        
+        /* Diagram containers */
+        .diagram-container {
+            background: #fff;
+            padding: 24px;
+            border: 2px solid #1a1a1a;
+            border-radius: 4px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        .diagram-title {
+            font-family: 'Caveat', cursive;
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .diagram-placeholder {
+            display: flex;
+            justify-content: center;
+        }
+        
+        /* Code blocks */
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 4px;
+            margin: 16px 0;
+            overflow-x: auto;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .code-block .comment {
+            color: #6a9955;
+        }
+        
+        .code-block .keyword {
+            color: #c586c0;
+        }
+        
+        .code-block .string {
+            color: #ce9178;
+        }
+        
+        .code-block .function {
+            color: #dcdcaa;
+        }
+        
+        .code-block .property {
+            color: #9cdcfe;
+        }
+        
+        /* File reference */
+        .file-ref {
+            background: #e8dcc8;
+            border: 1px solid #c9b896;
+            border-radius: 4px;
+            padding: 12px 16px;
+            margin: 12px 0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+        }
+        
+        .file-ref .file {
+            color: #3399ff;
+            font-weight: bold;
+        }
+        
+        .file-ref .lines {
+            color: #666;
+        }
+        
+        /* Important callouts */
+        .callout {
+            padding: 20px;
+            border-radius: 4px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+        
+        .callout.info {
+            background: #e8f4fd;
+            border-color: #3399ff;
+        }
+        
+        .callout.warning {
+            background: #fef3cd;
+            border-color: #ffc107;
+        }
+        
+        .callout.danger {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .callout.success {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .callout-title {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        
+        /* Step-by-step guide */
+        .steps {
+            counter-reset: step;
+        }
+        
+        .step {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 24px;
+        }
+        
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 40px;
+            height: 40px;
+            background: #3399ff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            border: 2px solid #1a1a1a;
+        }
+        
+        .step-title {
+            font-family: 'Caveat', cursive;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 24px;
+            border-top: 2px dashed #ccc;
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        footer a {
+            color: #3399ff;
+            text-decoration: none;
+        }
+        
+        footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Decorative elements */
+        .flourish {
+            text-align: center;
+            font-size: 24px;
+            margin: 32px 0;
+            color: #999;
+        }
+        
+        /* Navigation rules list */
+        .nav-rules {
+            background: linear-gradient(145deg, #fff8e7 0%, #fff 100%);
+            border: 2px dashed #d4a574;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .nav-rules h4 {
+            font-family: 'Caveat', cursive;
+            color: #8b4513;
+        }
+        
+        /* System section styling */
+        .system-section {
+            background: linear-gradient(145deg, #f0f8ff 0%, #e8f4fd 100%);
+            border: 2px solid #3399ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 16px 0;
+        }
+        
+        .system-section.red {
+            background: linear-gradient(145deg, #fff0f0 0%, #fde8e8 100%);
+            border-color: #cc3333;
+        }
+        
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            h1 { font-size: 36px; }
+            h2 { font-size: 28px; }
+            .chapter { padding: 20px; }
+            .character-grid { grid-template-columns: 1fr; }
+            .file-item { flex-direction: column; }
+            .file-name { min-width: auto; margin-bottom: 4px; }
+            .file-size { margin-left: 0; padding-left: 0; margin-top: 4px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="/" class="back-link">← Return to the Battlefield</a>
+        
+        <header>
+            <h1>The Architect's Grimoire</h1>
+            <p class="subtitle">A Complete Technical Guide to Cube Walker</p>
+        </header>
+        
+        <!-- CHAPTER 1: FILE ARCHITECTURE -->
+        <section class="chapter" data-chapter="Chapter I">
+            <h2><span class="emoji">📁</span> File Architecture</h2>
+            
+            <p>Cube Walker is built with a modular JavaScript architecture. The codebase is split across multiple files for maintainability, with each file responsible for a specific domain.</p>
+            
+            <h3>JavaScript Files</h3>
+            
+            <div class="file-list">
+                <div class="file-item">
+                    <span class="file-name">app.js</span>
+                    <span class="file-desc">Main application - game loop, core systems, Three.js scene, multiplayer, all game logic</span>
+                    <span class="file-size">~10,400 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">units.js</span>
+                    <span class="file-desc">Unit classes, mesh types, unit state factory, team color helpers</span>
+                    <span class="file-size">~174 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">ui.js</span>
+                    <span class="file-desc">Health bars, tile markers, move counters, route preview, overlays, victory/defeat screens</span>
+                    <span class="file-size">~839 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">pure.js</span>
+                    <span class="file-desc">Pure utility functions with no side effects (stringify, easing, tile keys, MP ID generation)</span>
+                    <span class="file-size">~76 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">dom.js</span>
+                    <span class="file-desc">DOM manipulation for multiplayer debug overlay (state-free DOM updates)</span>
+                    <span class="file-size">~220 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">contextmenu.js</span>
+                    <span class="file-desc">Context menu system for unit interactions (healer healing, wizard cube creation)</span>
+                    <span class="file-size">~155 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">cosmetics.js</span>
+                    <span class="file-desc">Decorative elements - grass, flowers, bushes placed at tile corners</span>
+                    <span class="file-size">~250 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">altcubes.js</span>
+                    <span class="file-desc">Alternative cube meshes - trees and rocks that replace building cubes visually</span>
+                    <span class="file-size">~140 lines</span>
+                </div>
+            </div>
+            
+            <h3>Data Files</h3>
+            
+            <div class="file-list">
+                <div class="file-item">
+                    <span class="file-name">levels.json</span>
+                    <span class="file-desc">Level configurations - cube size, unit spawns, building cubes, items, merchant positions</span>
+                    <span class="file-size">~317 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">index.html</span>
+                    <span class="file-desc">Entry point - loads Three.js, all modules, contains game container HTML</span>
+                    <span class="file-size">~166 lines</span>
+                </div>
+                <div class="file-item">
+                    <span class="file-name">styles.css</span>
+                    <span class="file-desc">All CSS - UI elements, overlays, dialogs, merchant UI, fullscreen handling</span>
+                    <span class="file-size">~2,061 lines</span>
+                </div>
+            </div>
+            
+            <h3>Module Load Order</h3>
+            <p>Modules must be loaded in dependency order. The <code>index.html</code> loads them as follows:</p>
+            
+            <div class="code-block">
+<span class="comment">&lt;!-- External Dependencies --&gt;</span>
+&lt;script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- Pure Utilities (no dependencies) --&gt;</span>
+&lt;script src="pure.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- Unit Definitions (no dependencies) --&gt;</span>
+&lt;script src="units.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- UI Components (depends on Three.js) --&gt;</span>
+&lt;script src="ui.js"&gt;&lt;/script&gt;
+&lt;script src="contextmenu.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- DOM Utilities (depends on pure.js) --&gt;</span>
+&lt;script src="dom.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- Visual Enhancements (depends on Three.js) --&gt;</span>
+&lt;script src="altcubes.js"&gt;&lt;/script&gt;
+&lt;script src="cosmetics.js"&gt;&lt;/script&gt;
+
+<span class="comment">&lt;!-- Main Application (depends on all above) --&gt;</span>
+&lt;script src="app.js"&gt;&lt;/script&gt;
+            </div>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Module Dependency Graph</div>
+                <div class="mermaid">
+graph TD
+    THREE[Three.js r128] --> app.js
+    THREE --> ui.js
+    THREE --> cosmetics.js
+    THREE --> altcubes.js
+    
+    pure.js --> dom.js
+    pure.js --> app.js
+    
+    units.js --> app.js
+    ui.js --> app.js
+    contextmenu.js --> app.js
+    dom.js --> app.js
+    cosmetics.js --> app.js
+    altcubes.js --> app.js
+    
+    levels.json -.->|fetch| app.js
+    
+    style app.js fill:#3399ff,color:#fff,stroke:#1a1a1a
+    style THREE fill:#1a1a1a,color:#fff
+    style levels.json fill:#f5f0e6,stroke:#1a1a1a
+                </div>
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 2: MODULE BREAKDOWN -->
+        <section class="chapter" data-chapter="Chapter II">
+            <h2><span class="emoji">🧩</span> Module Breakdown</h2>
+            
+            <h3>units.js — Unit Definitions</h3>
+            <p>Exports <code>window.UnitModule</code> with unit class definitions and factory functions.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Export</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>UnitClasses</code></td>
+                    <td>Enum of class objects (WIZARD, ROGUE, TANK, HEALER) with ability flags: <code>canWalkOnCubes</code>, <code>canPushCubes</code>, <code>canShootProjectiles</code>, <code>canMeleeAttack</code>, <code>canCreateCubes</code>, <code>canHealAllies</code></td>
+                </tr>
+                <tr>
+                    <td><code>UnitMeshTypes</code></td>
+                    <td>Visual appearance types: HEDGEY_WIZARD, MOUSE_WIZARD, ROGUE_PIG, RIZARD_ROGUE, BOARBARIAN, APE_TANK, MEDICAT</td>
+                </tr>
+                <tr>
+                    <td><code>createUnitState()</code></td>
+                    <td>Factory function to create unit entity objects with position, HP, navigation state, timers</td>
+                </tr>
+                <tr>
+                    <td><code>getUnitTeamColor()</code></td>
+                    <td>Returns hex color based on unit's class and team affiliation</td>
+                </tr>
+                <tr>
+                    <td><code>isOnBlueTeam()</code></td>
+                    <td>Team membership check helper</td>
+                </tr>
+            </table>
+            
+            <h3>ui.js — UI Components</h3>
+            <p>Exports <code>window.UIModule</code> with Three.js-based UI elements that float above units.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Category</th>
+                    <th>Functions</th>
+                </tr>
+                <tr>
+                    <td>Health Bars</td>
+                    <td><code>createHealthBar()</code>, <code>createHealthBars()</code>, <code>updateHealthBars()</code></td>
+                </tr>
+                <tr>
+                    <td>Tile Markers</td>
+                    <td><code>createTileMarker()</code>, <code>createTileMarkers()</code>, <code>updateTileMarkers()</code></td>
+                </tr>
+                <tr>
+                    <td>Move Counters</td>
+                    <td><code>createMoveCounter()</code>, <code>createMoveCounters()</code>, <code>updateMoveCounters()</code></td>
+                </tr>
+                <tr>
+                    <td>Route Preview</td>
+                    <td><code>createRouteMarker()</code>, <code>ensureRouteMarkers()</code>, <code>updateRoutePreview()</code>, <code>clearRoutePreview()</code></td>
+                </tr>
+                <tr>
+                    <td>Selection</td>
+                    <td><code>createSelectionAura()</code>, <code>updateSelectionAura()</code></td>
+                </tr>
+                <tr>
+                    <td>Destinations</td>
+                    <td><code>updateDestinationMarker()</code>, <code>createMultiDestinationMarker()</code></td>
+                </tr>
+                <tr>
+                    <td>Move Range</td>
+                    <td><code>showMoveRangeOverlays()</code>, <code>updateMoveRangeOverlays()</code>, <code>clearMoveRangeOverlays()</code></td>
+                </tr>
+                <tr>
+                    <td>Overlays</td>
+                    <td><code>showLevelTransition()</code>, <code>showYourTurnOverlay()</code>, <code>showVictoryScreen()</code></td>
+                </tr>
+            </table>
+            
+            <h3>pure.js — Pure Utilities</h3>
+            <p>Exports <code>window.Pure</code> with side-effect-free helper functions.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>safeStringify(arg)</code></td>
+                    <td>JSON stringify with circular reference protection for debug logging</td>
+                </tr>
+                <tr>
+                    <td><code>easeInOutQuad(t)</code></td>
+                    <td>Smooth animation easing curve (0→1 input/output)</td>
+                </tr>
+                <tr>
+                    <td><code>tileKey(face, u, v)</code></td>
+                    <td>Create consistent string key for tile lookup: <code>"+Z|0|1"</code></td>
+                </tr>
+                <tr>
+                    <td><code>parseTileKey(key)</code></td>
+                    <td>Parse tile key back to <code>{face, u, v}</code> object</td>
+                </tr>
+                <tr>
+                    <td><code>generateMpGameId()</code></td>
+                    <td>Generate unique multiplayer game ID starting with "cw"</td>
+                </tr>
+            </table>
+            
+            <h3>dom.js — DOM Manipulation</h3>
+            <p>Exports <code>window.DOM</code> with multiplayer debug overlay functions.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>setMpState(state)</code></td>
+                    <td>Update internal MP state from app.js (connection status, game ID, etc.)</td>
+                </tr>
+                <tr>
+                    <td><code>mpDebugLog(level, ...args)</code></td>
+                    <td>Log to debug overlay with timestamp and level (log/warn/error)</td>
+                </tr>
+                <tr>
+                    <td><code>setupMpDebugOverlay()</code></td>
+                    <td>Create the debug overlay DOM elements</td>
+                </tr>
+                <tr>
+                    <td><code>updateMpDebugOverlay()</code></td>
+                    <td>Refresh overlay with current connection status and logs</td>
+                </tr>
+            </table>
+            
+            <h3>contextmenu.js — Context Menus</h3>
+            <p>Exports <code>window.ContextMenuModule</code> for unit interaction menus.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>init()</code></td>
+                    <td>Create context menu DOM element</td>
+                </tr>
+                <tr>
+                    <td><code>show(x, y, options, context)</code></td>
+                    <td>Display menu at screen position with options array</td>
+                </tr>
+                <tr>
+                    <td><code>close()</code></td>
+                    <td>Hide the context menu</td>
+                </tr>
+                <tr>
+                    <td><code>setActionHandler(fn)</code></td>
+                    <td>Register callback for menu item selection</td>
+                </tr>
+                <tr>
+                    <td><code>isOpen()</code></td>
+                    <td>Check if menu is currently visible</td>
+                </tr>
+            </table>
+            
+            <h3>cosmetics.js — Decorative Elements</h3>
+            <p>Exports <code>window.CosmeticElements</code> for visual-only scene decoration.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>populate(cubeGroup, ...)</code></td>
+                    <td>Add grass, flowers, bushes to all cube faces</td>
+                </tr>
+                <tr>
+                    <td><code>clear(cubeGroup)</code></td>
+                    <td>Remove all cosmetic meshes (for level cleanup)</td>
+                </tr>
+                <tr>
+                    <td><code>createGrassClump()</code></td>
+                    <td>Create multi-blade grass cluster mesh</td>
+                </tr>
+                <tr>
+                    <td><code>createFlower()</code></td>
+                    <td>Create tiny flower with stem and petals</td>
+                </tr>
+                <tr>
+                    <td><code>createBush()</code></td>
+                    <td>Create clustered sphere bush mesh</td>
+                </tr>
+            </table>
+            
+            <h3>altcubes.js — Alternative Cube Meshes</h3>
+            <p>Exports <code>window.AltCubes</code> for visual variety in building cubes.</p>
+            
+            <table class="module-table">
+                <tr>
+                    <th>Function</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td><code>shouldReplace()</code></td>
+                    <td>Random chance (50%) to replace cube with alt mesh</td>
+                </tr>
+                <tr>
+                    <td><code>getRandomType()</code></td>
+                    <td>Returns 'tree' or 'rock' randomly</td>
+                </tr>
+                <tr>
+                    <td><code>createTreeMesh()</code></td>
+                    <td>Create tree with trunk and foliage</td>
+                </tr>
+                <tr>
+                    <td><code>createRockMesh()</code></td>
+                    <td>Create rock boulder mesh</td>
+                </tr>
+                <tr>
+                    <td><code>createAltCube(face, u, v, ...)</code></td>
+                    <td>Create positioned alt cube for building system</td>
+                </tr>
+            </table>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 3: APP.JS SYSTEMS -->
+        <section class="chapter" data-chapter="Chapter III">
+            <h2><span class="emoji">⚙️</span> app.js Core Systems</h2>
+            
+            <p>The main <code>app.js</code> file contains the game engine organized into major systems. Here's a map of the key sections:</p>
+            
+            <h3>System Map (by line ranges)</h3>
+            
+            <table class="module-table">
+                <tr>
+                    <th>System</th>
+                    <th>Lines</th>
+                    <th>Key Functions</th>
+                </tr>
+                <tr>
+                    <td><strong>Sound Effects</strong></td>
+                    <td>~38-155</td>
+                    <td><code>SoundManager</code> object with <code>playShoot()</code>, <code>playMelee()</code>, <code>playFlip()</code>, <code>playVictory()</code>, etc.</td>
+                </tr>
+                <tr>
+                    <td><strong>Level Config</strong></td>
+                    <td>~157-400</td>
+                    <td>Constants, FACES definition, EDGE_MAP, unit creation from config</td>
+                </tr>
+                <tr>
+                    <td><strong>Navigation State</strong></td>
+                    <td>~401-450</td>
+                    <td>Global <code>navigation</code> object (System A), debug flags, camera watchdog</td>
+                </tr>
+                <tr>
+                    <td><strong>Turn-Based Mode</strong></td>
+                    <td>~466-680</td>
+                    <td>Step tracking, action tracking, turn switching, multi-select state</td>
+                </tr>
+                <tr>
+                    <td><strong>Multiplayer (GunDB)</strong></td>
+                    <td>~475-650, 2569-3500</td>
+                    <td><code>initGunDB()</code>, <code>exportMultiplayerSnapshot()</code>, <code>applyMultiplayerSnapshot()</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Level Complete Dialog</strong></td>
+                    <td>~584-620, 1230-2000</td>
+                    <td><code>startLevelCompleteSequence()</code>, dialog balloon system, gather animations</td>
+                </tr>
+                <tr>
+                    <td><strong>Character Control</strong></td>
+                    <td>~667-850</td>
+                    <td><code>switchCharacter()</code>, <code>updateSwitchButtonState()</code>, selection aura</td>
+                </tr>
+                <tr>
+                    <td><strong>Three.js Setup</strong></td>
+                    <td>~921-990</td>
+                    <td>Scene, camera, renderer, cubeGroup initialization</td>
+                </tr>
+                <tr>
+                    <td><strong>Init & Loading</strong></td>
+                    <td>~2185-2250</td>
+                    <td><code>init()</code> - loads levels.json, textures, creates scene, starts animate loop</td>
+                </tr>
+                <tr>
+                    <td><strong>Fullscreen/Landscape</strong></td>
+                    <td>~2259-2425</td>
+                    <td><code>setupFullscreen()</code>, <code>setupLandscapeMode()</code></td>
+                </tr>
+                <tr>
+                    <td><strong>Projectile System</strong></td>
+                    <td>~3717-4185</td>
+                    <td><code>createProjectile()</code>, <code>updateProjectiles()</code>, damage dealing</td>
+                </tr>
+                <tr>
+                    <td><strong>Movement Range BFS</strong></td>
+                    <td>~4187-4400</td>
+                    <td><code>computeReachableTiles()</code>, BFS pathfinding within movement limit</td>
+                </tr>
+                <tr>
+                    <td><strong>Item System</strong></td>
+                    <td>~4509-4800</td>
+                    <td><code>createRandomItems()</code>, <code>updateItems()</code>, coin/book/potion collection</td>
+                </tr>
+                <tr>
+                    <td><strong>Merchant System</strong></td>
+                    <td>~4934-5630</td>
+                    <td><code>createMerchant()</code>, <code>updateMerchant()</code>, dialog UI, NAI merchant</td>
+                </tr>
+                <tr>
+                    <td><strong>Unit Updates</strong></td>
+                    <td>~5630-6200</td>
+                    <td><code>updateUnit()</code> - AI navigation, edge handling (System B)</td>
+                </tr>
+                <tr>
+                    <td><strong>Controlled Unit</strong></td>
+                    <td>~6195-6500</td>
+                    <td><code>updatePlayerControlledUnit()</code> - hop animation, System A navigation</td>
+                </tr>
+                <tr>
+                    <td><strong>Melee/Push Actions</strong></td>
+                    <td>~6900-7000</td>
+                    <td><code>performMeleeAttack()</code>, <code>pushCube()</code>, slash effects</td>
+                </tr>
+                <tr>
+                    <td><strong>Mesh Updates</strong></td>
+                    <td>~6998-7070</td>
+                    <td><code>updateUnitMesh()</code> - position, rotation, bobbing, hop arc</td>
+                </tr>
+                <tr>
+                    <td><strong>Keyboard Movement</strong></td>
+                    <td>~7070-7200</td>
+                    <td><code>handleKeyboardMovement()</code> - WASD/arrow key input</td>
+                </tr>
+                <tr>
+                    <td><strong>Tile Click Handling</strong></td>
+                    <td>~7200-8000</td>
+                    <td><code>handleTileClick()</code> - raycasting, action dispatch, pathfinding</td>
+                </tr>
+                <tr>
+                    <td><strong>Multi-Select System</strong></td>
+                    <td>~7985-8430</td>
+                    <td><code>startMultiUnitNavigation()</code>, <code>pumpMultiOrders()</code>, order dispatcher</td>
+                </tr>
+                <tr>
+                    <td><strong>Camera System</strong></td>
+                    <td>~8435-8600</td>
+                    <td><code>updateCamera()</code> - smooth follow, cube-face awareness</td>
+                </tr>
+                <tr>
+                    <td><strong>Game Loop</strong></td>
+                    <td>~8683-8820</td>
+                    <td><code>animate()</code> - main loop, update ordering, render call</td>
+                </tr>
+                <tr>
+                    <td><strong>Input Setup</strong></td>
+                    <td>~8820-9150</td>
+                    <td>Keyboard, touch, cube rotation, pinch zoom handlers</td>
+                </tr>
+                <tr>
+                    <td><strong>Unit Footer</strong></td>
+                    <td>~9150-9300</td>
+                    <td><code>createUnitFooter()</code>, <code>updateUnitFooterHP()</code></td>
+                </tr>
+                <tr>
+                    <td><strong>CPU Turn AI</strong></td>
+                    <td>~9400-9900</td>
+                    <td><code>executeSingleCPUCharacterTurn()</code>, AI action selection</td>
+                </tr>
+            </table>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 4: THE CUBE WORLD -->
+        <section class="chapter" data-chapter="Chapter IV">
+            <h2><span class="emoji">🎲</span> The Cube World</h2>
+            
+            <p>Cube Walker takes place on a magical cube floating in space. Units walk on all six faces of the cube, with gravity always pulling them toward the cube's center. The cube's size varies by level, from 2×2 tiles per face (Level 0) up to 7×7 tiles (Level 5+).</p>
+            
+            <h3>Face Definitions</h3>
+            <p>The cube has six faces, each defined by a normal vector and local UV coordinate axes:</p>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">The Six Faces of the Cube</div>
+                <div class="mermaid">
+graph TB
+    subgraph Cube["🎲 The Cube"]
+        PZ["+Z (Front)"]
+        NZ["-Z (Back)"]
+        PX["+X (Right)"]
+        NX["-X (Left)"]
+        PY["+Y (Top)"]
+        NY["-Y (Bottom)"]
+    end
+    
+    PZ --> |"+u edge"| PX
+    PZ --> |"-u edge"| NX
+    PZ --> |"+v edge"| PY
+    PZ --> |"-v edge"| NY
+    
+    style PZ fill:#4a7a4d,color:#fff
+    style NZ fill:#8b4513,color:#fff
+    style PX fill:#3399ff,color:#fff
+    style NX fill:#cc6633,color:#fff
+    style PY fill:#6666cc,color:#fff
+    style NY fill:#996633,color:#fff
+                </div>
+            </div>
+            
+            <div class="file-ref">
+                <span class="file">📁 app.js</span> <span class="lines">Lines 227-235</span> — FACES object definition
+            </div>
+            
+            <h3>Tile Coordinate System</h3>
+            <p>Each face has a grid of tiles. For a cube of size N:</p>
+            <ul>
+                <li><strong>MIN_TILE_COORD</strong> = -floor((N-1)/2)</li>
+                <li><strong>MAX_TILE_COORD</strong> = ceil((N-1)/2)</li>
+                <li>For N=3: coords are -1, 0, 1</li>
+                <li>For N=5: coords are -2, -1, 0, 1, 2</li>
+            </ul>
+            
+            <h3>Edge Transitions</h3>
+            <p>When a unit walks off an edge, the <code>EDGE_MAP</code> defines which face they transition to and how their UV coordinates are remapped. This is one of the trickiest parts of the codebase!</p>
+            
+            <div class="callout warning">
+                <div class="callout-title">⚠️ Edge Crossing Complexity</div>
+                <p>Edge transitions involve coordinate remapping that can be confusing. The <code>simulateEdgeCrossing()</code> function handles this, but bugs in the +Y/-Y face transitions have caused units to teleport to wrong positions.</p>
+            </div>
+            
+            <div class="file-ref">
+                <span class="file">📁 app.js</span> <span class="lines">Lines 237-303</span> — EDGE_MAP and updateEdgeMap()
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 5: NAVIGATION SYSTEMS -->
+        <section class="chapter" data-chapter="Chapter V">
+            <h2><span class="emoji">🧭</span> The Two Navigation Systems</h2>
+            
+            <p>Cube Walker has TWO separate navigation systems. Understanding when each is used is critical for avoiding bugs.</p>
+            
+            <div class="callout danger">
+                <div class="callout-title">🚨 Critical Architecture Note</div>
+                <p>Mixing System A and System B fields causes units to jitter, freeze, or teleport. Always use the correct system for each context!</p>
+            </div>
+            
+            <h3>System A: Global Navigation (Player-Controlled Unit)</h3>
+            <div class="system-section">
+                <p><strong>Used for:</strong> The single currently-controlled unit when moving via click or keyboard.</p>
+                <p><strong>State object:</strong> Global <code>navigation</code> object</p>
+                <p><strong>Stepped by:</strong> <code>updatePlayerControlledUnit()</code></p>
+                
+                <div class="code-block">
+<span class="keyword">const</span> <span class="property">navigation</span> = {
+    <span class="property">isNavigating</span>: <span class="keyword">false</span>,
+    <span class="property">path</span>: [],
+    <span class="property">currentPathIndex</span>: <span class="keyword">0</span>,
+    <span class="property">speed</span>: <span class="keyword">2.5</span>,
+    <span class="property">isHopping</span>: <span class="keyword">false</span>,
+    <span class="property">hopProgress</span>: <span class="keyword">0</span>,
+    <span class="property">hopStartU</span>, <span class="property">hopStartV</span>, <span class="property">hopStartFace</span>,
+    <span class="property">hopEndU</span>, <span class="property">hopEndV</span>, <span class="property">hopEndFace</span>,
+    <span class="property">isCrossingEdge</span>: <span class="keyword">false</span>
+};
+                </div>
+            </div>
+            
+            <h3>System B: Per-Entity Navigation (AI & Multi-Select)</h3>
+            <div class="system-section red">
+                <p><strong>Used for:</strong> AI units, and when multi-select commands multiple units.</p>
+                <p><strong>State location:</strong> Per-entity fields on the entity object</p>
+                <p><strong>Stepped by:</strong> <code>updateUnit()</code> per-entity path follower</p>
+                
+                <div class="code-block">
+<span class="comment">// Per-entity navigation fields</span>
+<span class="property">entity</span>.<span class="property">isNavigating</span>
+<span class="property">entity</span>.<span class="property">navigationPath</span>
+<span class="property">entity</span>.<span class="property">navigationPathIndex</span>
+<span class="property">entity</span>.<span class="property">isHopping</span>
+<span class="property">entity</span>.<span class="property">hopStart</span> / <span class="property">hopEnd</span> / <span class="property">hopT</span>
+                </div>
+            </div>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Navigation System Decision Flow</div>
+                <div class="mermaid">
+flowchart TD
+    A[Unit Needs to Move] --> B{Is this the controlled unit?}
+    B -->|Yes| C{Is multi-select active?}
+    B -->|No| D[Use System B<br>Per-Entity Navigation]
+    C -->|No, single unit| E[Use System A<br>Global navigation object]
+    C -->|Yes, multiple units| D
+    
+    E --> F[updatePlayerControlledUnit]
+    D --> G[updateUnit per-entity path]
+    
+    style E fill:#3399ff,color:#fff
+    style D fill:#cc3333,color:#fff
+                </div>
+            </div>
+            
+            <div class="file-ref">
+                <span class="file">📁 app.js</span> <span class="lines">Lines 1-35</span> — System Map documentation header<br>
+                <span class="file">📁 app.js</span> <span class="lines">Lines 401-420</span> — Global navigation object<br>
+                <span class="file">📁 app.js</span> <span class="lines">Lines 5761-6195</span> — updateUnit() function (System B)<br>
+                <span class="file">📁 app.js</span> <span class="lines">Lines 6195-6500</span> — updatePlayerControlledUnit() (System A)
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 6: GAME LOOP -->
+        <section class="chapter" data-chapter="Chapter VI">
+            <h2><span class="emoji">🔄</span> The Game Loop</h2>
+            
+            <p>The <code>animate()</code> function runs every frame and orchestrates all game updates.</p>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Frame Update Pipeline</div>
+                <div class="mermaid">
+flowchart TB
+    A["0) Check game mode selected"] --> B
+    B["1) Handle keyboard input"] --> C
+    C["1.5) Pump multi-orders dispatcher"] --> D
+    D["2) Update all units<br>updateUnit() per entity"] --> E
+    E["2.5) Check multiplayer replay"] --> F
+    F["3) Update projectiles, items, merchants"] --> G
+    G["4) Update UI: markers, health bars, overlays"] --> H
+    H["5) Update camera position"] --> I
+    I["6) Render scene"]
+    
+    style D fill:#ff9966,stroke:#333
+                </div>
+            </div>
+            
+            <h3>Key Update Functions Called Each Frame</h3>
+            <ul>
+                <li><code>handleKeyboardMovement(deltaTime)</code> — Process WASD/arrow input</li>
+                <li><code>pumpMultiOrders(deltaTime)</code> — Re-issue stuck multi-select orders</li>
+                <li><code>updateUnit(entity, key, dt)</code> — Per-entity AI and navigation</li>
+                <li><code>updatePlayerControlledUnit(entity, key, dt)</code> — Controlled unit hopping</li>
+                <li><code>updateProjectiles(deltaTime)</code> — Move projectiles, check collisions</li>
+                <li><code>updateItems(deltaTime)</code> — Animate and check item pickup</li>
+                <li><code>updateMerchant(deltaTime)</code> — Merchant movement and dialog triggers</li>
+                <li><code>updateHealthBars()</code> — Position health bars above units</li>
+                <li><code>updateTileMarkers()</code> — Update pulsing tile indicators</li>
+                <li><code>updateMoveCounters()</code> — Show remaining movement in turn-based</li>
+                <li><code>updateRoutePreview()</code> — Show path preview on hover</li>
+                <li><code>updateCamera(deltaTime)</code> — Smooth camera follow</li>
+            </ul>
+            
+            <div class="file-ref">
+                <span class="file">📁 app.js</span> <span class="lines">Lines 8683-8820</span> — animate() main loop
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 7: CHARACTERS & CLASSES -->
+        <section class="chapter" data-chapter="Chapter VII">
+            <h2><span class="emoji">⚔️</span> Characters & Classes</h2>
+            
+            <p>Every unit in Cube Walker belongs to one of four <strong>classes</strong> that define their abilities. The <strong>mesh type</strong> determines their visual appearance, but gameplay is driven by class.</p>
+            
+            <h3>The Four Classes</h3>
+            
+            <table class="class-table">
+                <tr>
+                    <th>Ability</th>
+                    <th>🧙 Wizard</th>
+                    <th>🗡️ Rogue</th>
+                    <th>🛡️ Tank</th>
+                    <th>💚 Healer</th>
+                </tr>
+                <tr>
+                    <td>Walk on Cubes</td>
+                    <td class="no">✗</td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td>Push Cubes</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td>Shoot Projectiles</td>
+                    <td class="yes">✓ (beam)</td>
+                    <td class="yes">✓ (arrow)</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td>Melee Attack</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                    <td class="yes">✓</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td>Create Cubes</td>
+                    <td class="yes">✓ (double-click)</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                </tr>
+                <tr>
+                    <td>Heal Allies</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                    <td class="no">✗</td>
+                    <td class="yes">✓</td>
+                </tr>
+                <tr>
+                    <td>Movement Range</td>
+                    <td>7 tiles</td>
+                    <td>9 tiles</td>
+                    <td>12 tiles</td>
+                    <td>12 tiles</td>
+                </tr>
+            </table>
+            
+            <div class="file-ref">
+                <span class="file">📁 units.js</span> <span class="lines">Lines 8-56</span> — UnitClasses definition
+            </div>
+            
+            <h3>Meet the Characters</h3>
+            
+            <div class="character-grid">
+                <div class="character-card blue-team">
+                    <img src="https://decentricity.github.io/hedgeywizard_color.webp" alt="Hedgey Wizard" class="character-image">
+                    <div class="character-name">Hedgey Wizard</div>
+                    <div class="character-class">Wizard Class • Blue Team Default</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>60</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>30</span></div>
+                        <div class="stat-row"><span>Key:</span><code>hedgeyWizard</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Shoot</span>
+                        <span class="ability-badge">Create Cubes</span>
+                    </div>
+                </div>
+                
+                <div class="character-card red-team">
+                    <img src="https://decentricity.github.io/mousewizard-f.webp" alt="Mouse Wizard" class="character-image">
+                    <div class="character-name">Mouse Wizard</div>
+                    <div class="character-class">Wizard Class</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>70</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>25</span></div>
+                        <div class="stat-row"><span>Key:</span><code>mouseWizard</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Shoot</span>
+                        <span class="ability-badge">Create Cubes</span>
+                    </div>
+                </div>
+                
+                <div class="character-card blue-team">
+                    <img src="https://decentricity.github.io/roguepig_color.webp" alt="Rogue Pig" class="character-image">
+                    <div class="character-name">Rogue Pig</div>
+                    <div class="character-class">Rogue Class</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>90</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>20</span></div>
+                        <div class="stat-row"><span>Key:</span><code>roguePig</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Shoot (Arrow)</span>
+                        <span class="ability-badge">Walk on Cubes</span>
+                    </div>
+                </div>
+                
+                <div class="character-card red-team">
+                    <img src="https://decentricity.github.io/rizardrogue.webp" alt="Rizard Rogue" class="character-image">
+                    <div class="character-name">Rizard Rogue</div>
+                    <div class="character-class">Rogue Class</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>90</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>20</span></div>
+                        <div class="stat-row"><span>Key:</span><code>rizardRogue</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Shoot (Arrow)</span>
+                        <span class="ability-badge">Walk on Cubes</span>
+                    </div>
+                </div>
+                
+                <div class="character-card blue-team">
+                    <img src="https://decentricity.github.io/boarbarian_color.webp" alt="Boarbarian" class="character-image">
+                    <div class="character-name">Boarbarian</div>
+                    <div class="character-class">Tank Class</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>120</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>35</span></div>
+                        <div class="stat-row"><span>Key:</span><code>boarbarian</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Melee</span>
+                        <span class="ability-badge">Push Cubes</span>
+                    </div>
+                </div>
+                
+                <div class="character-card red-team">
+                    <img src="https://decentricity.github.io/apetank-m.webp" alt="Ape Tank" class="character-image">
+                    <div class="character-name">Ape Tank</div>
+                    <div class="character-class">Tank Class</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>120</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>35</span></div>
+                        <div class="stat-row"><span>Key:</span><code>apeTank</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Melee</span>
+                        <span class="ability-badge">Push Cubes</span>
+                    </div>
+                </div>
+                
+                <div class="character-card blue-team">
+                    <img src="https://decentricity.github.io/medicat-newest.webp" alt="Medicat" class="character-image">
+                    <div class="character-name">Medicat</div>
+                    <div class="character-class">Healer Class</div>
+                    <div class="character-stats">
+                        <div class="stat-row"><span>HP:</span><span>80</span></div>
+                        <div class="stat-row"><span>Attack:</span><span>15</span></div>
+                        <div class="stat-row"><span>Key:</span><code>medicat</code></div>
+                    </div>
+                    <div style="margin-top: 10px;">
+                        <span class="ability-badge">Heal Allies</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="file-ref">
+                <span class="file">📁 units.js</span> <span class="lines">Lines 59-68</span> — UnitMeshTypes enumeration
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 8: PATHFINDING -->
+        <section class="chapter" data-chapter="Chapter VIII">
+            <h2><span class="emoji">🗺️</span> Pathfinding Architecture</h2>
+            
+            <p>The game uses BFS pathfinding with special handling for cube obstacles and cross-face navigation.</p>
+            
+            <h3>Key Functions</h3>
+            
+            <h4>computeReachableTiles()</h4>
+            <p>BFS flood-fill from unit position up to movement limit. Returns Map of reachable tile keys to their costs.</p>
+            
+            <h4>findPathAvoidingCubes()</h4>
+            <p>Cross-face navigation wrapper. Finds optimal edge to cross and chains together per-face paths.</p>
+            
+            <h4>isBlockedForEntity()</h4>
+            <p>Checks if a tile is blocked considering the entity's class abilities:</p>
+            
+            <div class="code-block">
+<span class="keyword">function</span> <span class="function">isBlockedForEntity</span>(<span class="property">entity</span>, <span class="property">face</span>, <span class="property">u</span>, <span class="property">v</span>, <span class="property">entityKey</span>) {
+    <span class="keyword">if</span> (<span class="function">isTileOccupiedBySprite</span>(face, u, v, entityKey)) <span class="keyword">return true</span>;
+    <span class="keyword">if</span> (<span class="function">hasBuildingCube</span>(face, u, v) && !entity.<span class="property">unitClass</span>.<span class="property">canWalkOnCubes</span>) <span class="keyword">return true</span>;
+    <span class="keyword">return false</span>;
+}
+            </div>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Pathfinding Call Hierarchy</div>
+                <div class="mermaid">
+flowchart TD
+    A[Player clicks tile] --> B{Same face?}
+    B -->|Yes| C[BFS within face]
+    B -->|No| D[findPathAvoidingCubes]
+    D --> E[Find optimal edge crossing]
+    E --> F[BFS to edge]
+    E --> G[BFS from landing]
+    F --> H[Combine paths]
+    G --> H
+    C --> I[Navigate path]
+    H --> I
+                </div>
+            </div>
+            
+            <div class="callout info">
+                <div class="callout-title">💡 allowCubes Parameter</div>
+                <p>All pathfinding functions accept an <code>allowCubes</code> boolean. This MUST be set to <code>entity.unitClass.canWalkOnCubes</code> for proper Rogue behavior. Forgetting this causes Rogues to path around cubes they should climb!</p>
+            </div>
+            
+            <div class="file-ref">
+                <span class="file">📁 app.js</span> <span class="lines">Lines 4187-4370</span> — computeReachableTiles() and BFS
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 9: MULTIPLAYER -->
+        <section class="chapter" data-chapter="Chapter IX">
+            <h2><span class="emoji">🌐</span> Multiplayer Architecture</h2>
+            
+            <p>Multiplayer uses GunDB for real-time state synchronization between two players.</p>
+            
+            <h3>Connection Flow</h3>
+            
+            <div class="diagram-container">
+                <div class="diagram-title">Multiplayer Join Flow</div>
+                <div class="mermaid">
+sequenceDiagram
+    participant Host
+    participant GunDB
+    participant Joiner
+    
+    Host->>GunDB: Create game (cwXXXX)
+    Host->>Host: Display join URL
+    
+    Joiner->>GunDB: Subscribe to cwXXXX
+    GunDB->>Joiner: Initial snapshot
+    Joiner->>Joiner: Apply snapshot
+    
+    loop Each Turn
+        Host->>GunDB: Export snapshot + end turn
+        GunDB->>Joiner: Snapshot update
+        Joiner->>Joiner: Apply, execute turn
+        Joiner->>GunDB: Export snapshot + end turn
+        GunDB->>Host: Snapshot update
+    end
+                </div>
+            </div>
+            
+            <h3>Snapshot Structure</h3>
+            <p>The multiplayer snapshot contains complete game state:</p>
+            
+            <div class="code-block">
+{
+    <span class="property">seq</span>: <span class="keyword">123</span>,                    <span class="comment">// Sequence number</span>
+    <span class="property">level</span>: <span class="keyword">1</span>,                    <span class="comment">// Current level</span>
+    <span class="property">isBluesTurn</span>: <span class="keyword">true</span>,           <span class="comment">// Whose turn</span>
+    <span class="property">units</span>: { ... },              <span class="comment">// All unit states</span>
+    <span class="property">buildingCubes</span>: [ ... ],      <span class="comment">// Cube positions</span>
+    <span class="property">items</span>: [ ... ],              <span class="comment">// Item states</span>
+    <span class="property">stepsTakenThisTurn</span>: { ... },
+    <span class="property">actionTakenThisTurn</span>: { ... }
+}
+            </div>
+            
+            <div class="file-ref">
+                <span class="file">📁 app.js</span> <span class="lines">Lines 2799-2850</span> — initGunDB()<br>
+                <span class="file">📁 app.js</span> <span class="lines">Lines 3090-3145</span> — exportMultiplayerSnapshot()<br>
+                <span class="file">📁 app.js</span> <span class="lines">Lines 3147-3385</span> — applyMultiplayerSnapshot()
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 10: ADDING CONTENT -->
+        <section class="chapter" data-chapter="Chapter X">
+            <h2><span class="emoji">✨</span> Adding New Content</h2>
+            
+            <h3>Adding a New Character</h3>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-title">Add the Mesh Type (units.js)</div>
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="property">UnitMeshTypes</span> = {
+    <span class="comment">// ... existing types ...</span>
+    <span class="property">MY_NEW_UNIT</span>: <span class="string">'my_new_unit'</span>,
+};
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Add Key Mapping (units.js)</div>
+                    <p>Update <code>generateUnitKey()</code>:</p>
+                    <div class="code-block">
+<span class="keyword">const</span> <span class="property">keyMap</span> = {
+    [<span class="property">UnitMeshTypes</span>.<span class="property">MY_NEW_UNIT</span>]: <span class="string">'myNewUnit'</span>,
+};
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Add Texture URL (app.js)</div>
+                    <p>In <code>createAllUnits()</code> textureUrls:</p>
+                    <div class="code-block">
+[<span class="property">UnitMeshTypes</span>.<span class="property">MY_NEW_UNIT</span>]: <span class="string">'https://your-cdn.com/sprite.webp'</span>,
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-title">Add to Level Config (levels.json)</div>
+                    <div class="code-block">
+{
+  <span class="string">"meshType"</span>: <span class="string">"MY_NEW_UNIT"</span>,
+  <span class="string">"unitClass"</span>: <span class="string">"WIZARD"</span>,
+  <span class="string">"face"</span>: <span class="string">"+Z"</span>,
+  <span class="string">"u"</span>: <span class="keyword">0</span>, <span class="string">"v"</span>: <span class="keyword">1</span>,
+  <span class="string">"maxHP"</span>: <span class="keyword">80</span>,
+  <span class="string">"attackPower"</span>: <span class="keyword">25</span>
+}
+                    </div>
+                </div>
+            </div>
+            
+            <h3>Adding a New Level</h3>
+            
+            <p>Add a new object to <code>levels.json</code> with:</p>
+            <ul>
+                <li><code>cubeSize</code> — Grid dimension (3-7 recommended)</li>
+                <li><code>blueTeam</code> / <code>redTeam</code> — Unit spawn arrays</li>
+                <li><code>buildingCubes</code> — Initial cube positions</li>
+                <li><code>items</code> — Coins, books, potions</li>
+                <li><code>merchant</code> / <code>naiMerchant</code> — Merchant positions (optional)</li>
+                <li><code>dialogs</code> — Level-complete dialog lines</li>
+            </ul>
+            
+            <div class="callout success">
+                <div class="callout-title">✅ Level Added!</div>
+                <p>New levels are automatically loaded. Update <code>maxLevel</code> in app.js if needed.</p>
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 11: KNOWN ISSUES -->
+        <section class="chapter" data-chapter="Chapter XI">
+            <h2><span class="emoji">🐛</span> Known Issues & Edge Cases</h2>
+            
+            <h3>Rogue Pathing on Cubes</h3>
+            <p>Sometimes Rogues don't path correctly onto cube tops. Ensure <code>allowCubes = entity.unitClass.canWalkOnCubes</code> is passed to ALL pathfinding calls.</p>
+            
+            <h3>+Y/-Y Face Transitions</h3>
+            <p>The top and bottom face edge mappings in <code>EDGE_MAP</code> are particularly tricky. Test thoroughly when modifying.</p>
+            
+            <h3>Multi-Select Order Persistence</h3>
+            <p>Orders in <code>multiOrders</code> Map persist until arrival. If a unit gets stuck, the order fuse (MAX_ORDER_FAILS) will eventually clear it.</p>
+            
+            <h3>Multiplayer Snapshot Timing</h3>
+            <p>Snapshots are exported after committing all movement. If a unit is mid-hop during export, <code>commitAllMovement()</code> snaps them to destination.</p>
+            
+            <div class="file-ref">
+                <span class="file">📁 diagnosis.html</span> — Detailed bug analysis for battle freeze issues
+            </div>
+        </section>
+        
+        <div class="flourish">✦ ✦ ✦</div>
+        
+        <!-- CHAPTER 12: REFACTORING -->
+        <section class="chapter" data-chapter="Chapter XII">
+            <h2><span class="emoji">🔧</span> Refactoring Recommendations</h2>
+            
+            <p>The codebase has grown organically and could benefit from these improvements:</p>
+            
+            <h3>Priority 1: Unify Navigation Systems</h3>
+            <div class="callout warning">
+                <div class="callout-title">Current Problem</div>
+                <p>Two navigation systems (global <code>navigation</code> vs per-entity fields) are confusing and error-prone.</p>
+            </div>
+            <p><strong>Solution:</strong> Move ALL navigation state to per-entity fields. The "controlled unit" can simply be identified by a flag, not by using a different data structure.</p>
+            
+            <h3>Priority 2: Further Module Extraction</h3>
+            <p>Split the remaining 10,000+ line app.js into:</p>
+            <ul>
+                <li><code>navigation.js</code> — Pathfinding and movement</li>
+                <li><code>combat.js</code> — Projectiles, damage, attacks</li>
+                <li><code>cube.js</code> — Cube geometry, face transitions</li>
+                <li><code>multiplayer.js</code> — GunDB sync, snapshots</li>
+                <li><code>merchant.js</code> — Merchant system and dialogs</li>
+            </ul>
+            
+            <h3>Priority 3: State Machine for Unit Behavior</h3>
+            <p>Replace timer-based AI with explicit state machines:</p>
+            <div class="code-block">
+<span class="keyword">const</span> <span class="property">UnitStates</span> = {
+    <span class="property">IDLE</span>: <span class="string">'idle'</span>,
+    <span class="property">MOVING</span>: <span class="string">'moving'</span>,
+    <span class="property">ATTACKING</span>: <span class="string">'attacking'</span>,
+    <span class="property">HOPPING</span>: <span class="string">'hopping'</span>,
+    <span class="property">WAITING</span>: <span class="string">'waiting'</span>
+};
+            </div>
+            
+            <h3>Priority 4: Type Annotations</h3>
+            <p>Add JSDoc comments for better IDE support:</p>
+            <div class="code-block">
+<span class="comment">/**
+ * @typedef {Object} UnitEntity
+ * @property {string} face - Current face (+X, -X, etc)
+ * @property {number} u - U coordinate
+ * @property {number} v - V coordinate
+ * @property {UnitClass} unitClass - The unit's class
+ * @property {boolean} isBlueTeam - Team affiliation
+ */</span>
+            </div>
+        </section>
+        
+        <footer>
+            <p>📖 The Architect's Grimoire • Cube Walker Technical Documentation</p>
+            <p><a href="/">Return to Game</a> • <a href="/remix">Remix on Berrry</a></p>
+        </footer>
+    </div>
+    
+    <script>
+        // Mermaid diagrams removed - architecture now uses text-based descriptions
+        console.log('Architecture documentation loaded');
+            themeVariables: {
+                primaryColor: '#e8dcc8',
+                primaryTextColor: '#1a1a1a',
+                primaryBorderColor: '#1a1a1a',
+                lineColor: '#666',
+                secondaryColor: '#f5f0e6',
+                tertiaryColor: '#fff',
+                fontFamily: 'Crimson Pro, Georgia, serif'
+            },
+            flowchart: {
+                curve: 'basis',
+                padding: 20
+            }
+        });
+    </script>
+</body>
+</html>

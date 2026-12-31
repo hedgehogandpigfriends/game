@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Flipside: Cubewalker • a Hedgehog and Pig Friends™ game</title>
+    <meta name="description" content="Play Flipside: Cubewalker in your browser — 3D cube-face tactics from Hedgehog and Pig Friends™. Get Flipside for Android on Google Play: totally free, no ads, and it has a story!">
+    <link rel="canonical" href="https://game.hedgehogandpigfriends.com/cubewalker/">
+    <link rel="icon" type="image/png" href="../favicon.png">
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://game.hedgehogandpigfriends.com/cubewalker/">
+    <meta property="og:site_name" content="Hedgehog and Pig Friends™">
+    <meta property="og:title" content="Flipside: Cubewalker • a Hedgehog and Pig Friends™ game">
+    <meta property="og:description" content="Play Flipside: Cubewalker in your browser! Also available on Google Play for Android: totally free, no ads, and it has a story.">
+    <meta property="og:image" content="https://game.hedgehogandpigfriends.com/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flipside: Cubewalker • a Hedgehog and Pig Friends™ game">
+    <meta name="twitter:description" content="Play Flipside: Cubewalker in your browser! Also on Google Play for Android: totally free, no ads, and it has a story.">
+    <meta name="twitter:image" content="https://game.hedgehogandpigfriends.com/og-image.png">
+    <script>
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            if (params.get('level') !== null) {
+                document.documentElement.classList.add('direct-level-launch');
+            }
+        })();
+    </script>
+    <script src="local_assets/cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="local_assets/cdn.jsdelivr.net/npm/gun/gun.js"></script>
+    <script src="local_assets/cdnjs.cloudflare.com/ajax/libs/howler/2.2.4/howler.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Splash overlay - displays immediately before game loads -->
+    <div id="splash-overlay">
+        <canvas id="splash-particles"></canvas>
+        <img id="splash-logo" src="local_assets/decentricity.github.io/flipside_oval_splash.webp" alt="Flipside">
+        <div id="splash-loading-container">
+            <div id="splash-loading-text">Loading...</div>
+            <div id="splash-loading-bar-bg">
+                <div id="splash-loading-bar"></div>
+            </div>
+        </div>
+        <button id="splash-new-game-btn">New Game</button>
+        <button id="splash-continue-btn">Continue</button>
+        <div class="cw-web-footer">
+            <a class="cw-play-promo" href="https://play.google.com/store/apps/details?id=ai.agent1c.flipside" target="_blank" rel="noopener noreferrer">
+                <span class="cw-play-badge">▶ Google Play</span>
+                <span>Get Flipside for Android on Google Play: totally free, no ads, and it has a story!</span>
+            </a>
+            <div class="cw-nav-links">
+                <a href="../">← Classic Flipside</a>
+                <span>•</span>
+                <a href="https://hedgehogandpigfriends.com" target="_blank" rel="noopener noreferrer">Hedgehog and Pig Friends™</a>
+            </div>
+        </div>
+    </div>
+    <script>
+    // Splash particle system - runs immediately before heavy init
+    (function() {
+        const canvas = document.getElementById('splash-particles');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animationId;
+        
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+        
+        // Create floating particles
+        for (let i = 0; i < 50; i++) {
+            particles.push({
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: -Math.random() * 0.5 - 0.2,
+                size: Math.random() * 3 + 1,
+                alpha: Math.random() * 0.5 + 0.2
+            });
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                
+                // Wrap around
+                if (p.y < -10) p.y = canvas.height + 10;
+                if (p.x < -10) p.x = canvas.width + 10;
+                if (p.x > canvas.width + 10) p.x = -10;
+                
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(255, 255, 255, ${p.alpha})`;
+                ctx.fill();
+            });
+            
+            animationId = requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+        
+        // Expose stop function for cleanup
+        window.stopSplashParticles = function() {
+            if (animationId) cancelAnimationFrame(animationId);
+        };
+    })();
+    </script>
+    
+    <div id="scene-container"></div>
+    
+    <!-- Floating Menu Button (Landscape only) -->
+    <button id="menu-btn-floating" style="display: none;">⁝</button>
+    <button id="fullscreen-btn-floating" style="display: none;">⛶</button>
+    
+    <div id="game-header">
+        <button id="mp-btn">👯</button>
+        <button id="menu-btn">⁝</button>
+        <button id="fullscreen-btn">⛶</button>
+        <div id="mp-status">MP: off</div>
+        <div id="level-display">Level 1</div>
+        <button id="end-turn-btn">End Turn</button>
+        <div id="context-menu" class="hidden">
+            <button class="menu-item" id="restart-level-btn">Restart Level</button>
+            <!-- <button class="menu-item" id="next-level-btn">Next Level</button> -->
+            <!-- <button class="menu-item" id="next-level-dialogue-test-btn">Next Level: Dialogue Test</button> -->
+            <button class="menu-item" id="toggle-mode-btn">RTS (Experimental)</button>
+            <button class="menu-item" id="custom-level-btn">Multiplayer</button>
+            <a class="menu-item menu-link-item" href="../">← Classic Flipside</a>
+            <a class="menu-item menu-link-item" href="https://play.google.com/store/apps/details?id=ai.agent1c.flipside" target="_blank" rel="noopener noreferrer">▶ Android App (Free, No Ads, Story)</a>
+            <a class="menu-item menu-link-item" href="https://hedgehogandpigfriends.com" target="_blank" rel="noopener noreferrer">Hedgehog and Pig Friends™</a>
+        </div>
+        
+        <!-- Custom Level Dialog -->
+        <div id="custom-level-dialog" class="hidden">
+            <div class="custom-level-content">
+                <h2>Custom Level</h2>
+                <div class="custom-level-inputs">
+                    <input type="number" id="custom-x" min="2" max="10" value="3" class="dimension-input">
+                    <span class="dimension-separator">×</span>
+                    <input type="number" id="custom-y" min="2" max="10" value="3" class="dimension-input">
+                    <span class="dimension-separator">×</span>
+                    <input type="number" id="custom-z" min="2" max="10" value="3" class="dimension-input">
+                </div>
+                <div class="custom-level-buttons">
+                    <button id="custom-level-start" class="custom-btn start-btn">Start</button>
+                    <button id="custom-level-cancel" class="custom-btn cancel-btn">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="debug-overlay">
+        <div class="debug-title">✒️ CUBE WALKER</div>
+        <div id="debug-face">Face: +Z</div>
+        <div id="debug-uv">UV: (0.00, 0.00)</div>
+        <div id="debug-world">World: (0.00, 0.00, 2.50)</div>
+        <div id="debug-nav" style="display: none; color: #2a5a2a;">Nav: 0/0 waypoints</div>
+        <div id="debug-steps" style="display: none; color: #3366cc;">Steps: 0/0</div>
+        <div class="debug-hint">WASD or tap tile to move • Drag to rotate cube • SPACE toggle debug</div>
+        <a href="architecture.html" class="remix-link" style="color: #fbbf24;">📐 System Architecture</a>
+        <a href="../" class="remix-link">← Classic Flipside</a>
+    </div>
+    <div id="switch-character-btn">📍</div>
+    <div id="turn-mode-container">
+        <label class="turn-toggle">
+            <input type="checkbox" id="turn-mode-toggle">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">Turn Mode</span>
+        </label>
+    </div>
+    
+    <!-- Game Mode Selection Dialog -->
+    <div id="game-mode-dialog" class="hidden">
+        <div class="game-mode-content">
+            <div class="game-mode-title">SELECT GAME MODE</div>
+            <div class="game-mode-buttons">
+                <button id="mode-rts-btn" class="game-mode-btn rts-btn">
+                    <img src="local_assets/decentricity.github.io/hedgeywizard_color.webp" alt="Hedgey Wizard" class="mode-btn-img">
+                    <span class="mode-btn-label">RTS</span>
+                </button>
+                <button id="mode-turnbased-btn" class="game-mode-btn turnbased-btn">
+                    <img src="local_assets/decentricity.github.io/roguepig_color.webp" alt="Rogue Pig" class="mode-btn-img">
+                    <span class="mode-btn-label">Turn-Based</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="unit-footer">
+        <button id="end-turn-btn-sidebar" style="display: none;">End Turn</button>
+        <div id="resources-display">🪙 0 📚 0</div>
+        <div id="book-inventory"></div>
+        <div id="unit-cards-container"></div>
+        <div id="multi-select-btn">✓✓</div>
+    </div>
+    <script src="pure.js"></script>
+    <script src="grid.js"></script>
+    <script src="pathfinding.js"></script>
+    <script src="dom.js"></script>
+    <script src="proceduralTiles.js"></script>
+    <script src="cosmetics.js"></script>
+    <script src="altcubes.js"></script>
+    <script src="units.js"></script>
+    <script src="ui.js"></script>
+    <script src="contextmenu.js"></script>
+    <script src="overworld.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

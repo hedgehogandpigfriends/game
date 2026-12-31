@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Town</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            min-height: 100%;
+            overflow-y: auto;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #e8ddd0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            padding-bottom: 40px;
+        }
+        
+        .town-container {
+            max-width: 600px;
+            width: 100%;
+            background: #f5ebe0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(139, 115, 85, 0.05) 1px, rgba(139, 115, 85, 0.05) 2px);
+            border: 3px solid #4a3520;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            margin-top: 20px;
+        }
+        
+        .town-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .stage-indicator {
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            color: #4a3520;
+            opacity: 0.8;
+        }
+        
+        .town-image {
+            width: 100%;
+            max-width: 200px;
+            height: auto;
+            margin: 0 auto 20px auto;
+            display: block;
+            image-rendering: pixelated;
+        }
+        
+        .dialogue-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 10px;
+            background: rgba(139, 115, 85, 0.08);
+            border-radius: 8px;
+            border: 1px solid #8b7355;
+        }
+        
+        .dialogue-entry {
+            margin-bottom: 16px;
+            padding: 12px 16px;
+            background: #fff;
+            border-radius: 8px;
+            border-left: 4px solid #4a3520;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .dialogue-speaker-container {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            margin-bottom: 6px;
+        }
+        
+        .dialogue-sprite {
+            width: auto;
+            max-width: 48px;
+            height: 48px;
+            image-rendering: pixelated;
+            object-fit: contain;
+            margin-bottom: 4px;
+        }
+        
+        .dialogue-entry.wizard {
+            border-left-color: #1e3a8a;
+            background: rgba(120, 170, 255, 0.15);
+        }
+        
+        .dialogue-entry.tank {
+            border-left-color: #7f1d1d;
+            background: rgba(255, 140, 140, 0.15);
+        }
+        
+        .dialogue-entry.rogue {
+            border-left-color: #2d5a27;
+            background: rgba(100, 180, 100, 0.15);
+        }
+        
+        .dialogue-entry.merchant {
+            border-left-color: #b8860b;
+            background: rgba(255, 215, 0, 0.15);
+        }
+        
+        .dialogue-entry.innkeeper {
+            border-left-color: #8b4513;
+            background: rgba(210, 180, 140, 0.2);
+        }
+        
+        .dialogue-speaker {
+            font-weight: 700;
+            font-size: 14px;
+            color: #4a3520;
+        }
+        
+        .dialogue-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #1a1a1a;
+        }
+        
+        .dialogue-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .dialogue-option {
+            padding: 10px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            border: 2px solid #1e3a8a;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #1e3a8a;
+            color: #f5ebe0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+        }
+        
+        .dialogue-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            background: #152a6b;
+        }
+        
+        .dialogue-option:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .dialogue-option.selected {
+            background: #4a3520;
+            border-color: #4a3520;
+            cursor: default;
+        }
+        
+        .dialogue-option.selected:hover {
+            transform: none;
+            background: #4a3520;
+        }
+        
+        .close-btn {
+            display: block;
+            margin: 20px auto 0 auto;
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            border: 2px solid #888;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #888;
+            color: #f5ebe0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            background: #666;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        /* Scrollbar styling */
+        .dialogue-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .dialogue-container::-webkit-scrollbar-track {
+            background: rgba(139, 115, 85, 0.1);
+            border-radius: 4px;
+        }
+        
+        .dialogue-container::-webkit-scrollbar-thumb {
+            background: rgba(139, 115, 85, 0.3);
+            border-radius: 4px;
+        }
+        
+        .dialogue-container::-webkit-scrollbar-thumb:hover {
+            background: rgba(139, 115, 85, 0.5);
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="town-container">
+        <div class="town-header">
+            <div class="stage-indicator" id="stage-indicator">Stage 1</div>
+        </div>
+        <img src="https://decentricity.github.io/town.png" alt="Town" class="town-image" id="town-image">
+        
+        <div class="dialogue-container" id="dialogue-container">
+            <!-- Dialogue entries will be inserted here -->
+        </div>
+        
+        <button class="close-btn" id="close-btn">LEAVE TOWN</button>
+    </div>
+    
+    <script>
+        // Character names (will be populated from parent)
+        let characterNames = {
+            tank: 'Tank',
+            wizard: 'Wizard',
+            rogue: 'Rogue'
+        };
+        
+        // Character sprite URLs
+        const characterSprites = {
+            tank: 'https://decentricity.github.io/boarbarian_color.png',
+            wizard: 'https://decentricity.github.io/hedgeywizard_color.png',
+            rogue: 'https://decentricity.github.io/roguepig_color.png',
+            healer: 'https://decentricity.github.io/medicat-newest.png',
+            merchant: 'https://decentricity.github.io/merchantfrok.png',
+            innkeeper: 'https://decentricity.github.io/merchantfrok.png'
+        };
+        
+        // Current level - received from parent, defaults to 1
+        let currentLevel = 1;
+        
+        // Get the town image URL for the current level, with fallback
+        function getTownImageUrl(level) {
+            return `https://decentricity.github.io/town/${level}.png`;
+        }
+        
+        // Update the town image based on current level
+        function updateTownImage() {
+            const townImg = document.getElementById('town-image');
+            if (!townImg) return;
+            
+            const stageUrl = getTownImageUrl(currentLevel);
+            const fallbackUrl = 'https://decentricity.github.io/town.png';
+            
+            // Create a test image to check if the stage-specific URL exists
+            const testImg = new Image();
+            testImg.onload = function() {
+                // Stage-specific image loaded successfully
+                townImg.src = stageUrl;
+            };
+            testImg.onerror = function() {
+                // Failed to load, use fallback
+                console.log(`Failed to load town image for level ${currentLevel}, using fallback`);
+                townImg.src = fallbackUrl;
+            };
+            testImg.src = stageUrl;
+        }
+        
+        // Dialogue state
+        let dialogueData = null;
+        let currentLevelKey = "1";
+        let currentNodeId = 'start';
+        let dialogueHistory = [];
+        let currentLineIndex = 0; // Track which line we're on within a node
+        
+        // Speaker mapping: maps role keys from JSON to display names/sprites
+        const SPEAKER_MAP = {
+            wizard: "wizard",
+            rogue: "rogue", 
+            tank: "tank",
+            healer: "healer",
+            merchant: "merchant",
+            innkeeper: "innkeeper"
+        };
+        
+        // Load dialogue from remote JSON
+        async function loadDialogue() {
+            try {
+                const response = await fetch('https://decentricity.github.io/storybook.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+                }
+                dialogueData = await response.json();
+                
+                // Validate and set current level
+                currentLevelKey = getValidLevelKey();
+                
+                renderDialogue();
+            } catch (error) {
+                console.error('Failed to load dialogue:', error);
+                showDialogueError(`Failed to load dialogue: ${error.message}`);
+            }
+        }
+        
+        // Show error message in dialogue container
+        function showDialogueError(message) {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = `<div class="dialogue-entry"><div class="dialogue-text" style="color: #7f1d1d;">${message}</div></div>`;
+        }
+        
+        // Get a valid level key, with fallbacks
+        function getValidLevelKey() {
+            if (!dialogueData || !dialogueData.levels) {
+                return String(currentLevel);
+            }
+            
+            // Try the current level first (convert to string for JSON key lookup)
+            const levelStr = String(currentLevel);
+            if (dialogueData.levels[levelStr]) {
+                return levelStr;
+            }
+            
+            // Fallback to "1" if it exists
+            if (dialogueData.levels["1"]) {
+                return "1";
+            }
+            
+            // Otherwise pick the first available level
+            const availableLevels = Object.keys(dialogueData.levels);
+            if (availableLevels.length > 0) {
+                return availableLevels[0];
+            }
+            
+            return levelStr;
+        }
+        
+        // Get the current level's nodes from the dialogue data
+        function getCurrentLevelNodes() {
+            if (!dialogueData || !dialogueData.levels) return null;
+            
+            const levelData = dialogueData.levels[currentLevelKey];
+            if (levelData && levelData.nodes) {
+                return levelData.nodes;
+            }
+            
+            return null;
+        }
+        
+        // Get a specific node, with error handling
+        function getNode(nodeId) {
+            const nodes = getCurrentLevelNodes();
+            if (!nodes) return null;
+            
+            if (!nodes[nodeId]) {
+                showDialogueError(`Node "${nodeId}" not found in level ${currentLevelKey}`);
+                return null;
+            }
+            
+            return nodes[nodeId];
+        }
+        
+        // Map speaker key to internal speaker name
+        function mapSpeaker(speakerKey) {
+            if (SPEAKER_MAP[speakerKey]) {
+                return SPEAKER_MAP[speakerKey];
+            }
+            // Return raw key if unknown (graceful fallback)
+            return speakerKey;
+        }
+        
+        // Replace character name placeholders
+        function replaceNames(text) {
+            return text
+                .replace(/\{tank\}/g, characterNames.tank)
+                .replace(/\{wizard\}/g, characterNames.wizard)
+                .replace(/\{rogue\}/g, characterNames.rogue);
+        }
+        
+        // Render dialogue up to current node
+        function renderDialogue() {
+            const container = document.getElementById('dialogue-container');
+            container.innerHTML = '';
+            
+            const nodes = getCurrentLevelNodes();
+            if (!nodes) {
+                container.innerHTML = '<div class="dialogue-entry"><div class="dialogue-text">No dialogue available for this stage.</div></div>';
+                return;
+            }
+            
+            // Update stage indicator
+            document.getElementById('stage-indicator').textContent = `Stage ${currentLevelKey}`;
+            
+            // Render history
+            dialogueHistory.forEach(entry => {
+                const mappedSpeaker = mapSpeaker(entry.speaker);
+                const entryEl = createDialogueEntry(mappedSpeaker, entry.text, mappedSpeaker);
+                container.appendChild(entryEl);
+                
+                if (entry.selectedOption) {
+                    const optionEl = createDialogueEntry('wizard', entry.selectedOption, 'wizard');
+                    optionEl.querySelector('.dialogue-speaker').textContent = characterNames.wizard + ' (you):';
+                    container.appendChild(optionEl);
+                }
+            });
+            
+            // Render current node
+            const currentNode = getNode(currentNodeId);
+            if (currentNode && currentNode.lines) {
+                // Only render lines up to and including currentLineIndex
+                const linesToRender = currentNode.lines.slice(0, currentLineIndex + 1);
+                
+                linesToRender.forEach((line, index) => {
+                    const mappedSpeaker = mapSpeaker(line.speaker);
+                    const entryEl = createDialogueEntry(mappedSpeaker, line.text, mappedSpeaker);
+                    
+                    // If this is the last rendered line
+                    if (index === linesToRender.length - 1) {
+                        // Check if there are more lines to show
+                        if (currentLineIndex < currentNode.lines.length - 1) {
+                            // Add "tap to continue" indicator
+                            const continueHint = document.createElement('div');
+                            continueHint.className = 'dialogue-continue-hint';
+                            continueHint.textContent = '▼ tap to continue';
+                            continueHint.style.cssText = 'text-align: center; color: #888; font-size: 12px; margin-top: 8px; cursor: pointer; animation: pulse 1.5s ease-in-out infinite;';
+                            entryEl.appendChild(continueHint);
+                        } else if (currentNode.options && currentNode.options.length > 0) {
+                            // All lines shown, now show options
+                            const optionsContainer = document.createElement('div');
+                            optionsContainer.className = 'dialogue-options';
+                            
+                            currentNode.options.forEach(option => {
+                                const btn = document.createElement('button');
+                                btn.className = 'dialogue-option';
+                                btn.textContent = replaceNames(option.text);
+                                btn.addEventListener('click', (e) => {
+                                    e.stopPropagation();
+                                    selectOption(option, currentNode.lines);
+                                });
+                                optionsContainer.appendChild(btn);
+                            });
+                            
+                            entryEl.appendChild(optionsContainer);
+                        }
+                        // If options is empty array [], dialogue ends cleanly (no options shown)
+                    }
+                    
+                    container.appendChild(entryEl);
+                });
+            }
+            
+            // Scroll to bottom
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        // Advance to next line or show options
+        function advanceDialogue() {
+            const currentNode = getNode(currentNodeId);
+            if (!currentNode || !currentNode.lines) return;
+            
+            // If there are more lines to show
+            if (currentLineIndex < currentNode.lines.length - 1) {
+                currentLineIndex++;
+                renderDialogue();
+            }
+            // If we're at the last line and there are no options, dialogue has ended
+            // Do nothing - user can use LEAVE TOWN button
+        }
+        
+        // Create a dialogue entry element
+        function createDialogueEntry(speaker, text, className) {
+            const entry = document.createElement('div');
+            entry.className = 'dialogue-entry ' + className;
+            
+            // Container for sprite and speaker name
+            const speakerContainer = document.createElement('div');
+            speakerContainer.className = 'dialogue-speaker-container';
+            
+            // Add sprite image if available for this speaker
+            if (characterSprites[speaker]) {
+                const spriteImg = document.createElement('img');
+                spriteImg.className = 'dialogue-sprite';
+                spriteImg.src = characterSprites[speaker];
+                spriteImg.alt = speaker;
+                spriteImg.draggable = false;
+                speakerContainer.appendChild(spriteImg);
+            }
+            
+            const speakerEl = document.createElement('div');
+            speakerEl.className = 'dialogue-speaker';
+            
+            // Use character name if it's a known character, otherwise capitalize the speaker name
+            if (characterNames[speaker]) {
+                speakerEl.textContent = replaceNames('{' + speaker + '}') + ':';
+            } else {
+                speakerEl.textContent = speaker.charAt(0).toUpperCase() + speaker.slice(1) + ':';
+            }
+            speakerContainer.appendChild(speakerEl);
+            
+            const textEl = document.createElement('div');
+            textEl.className = 'dialogue-text';
+            textEl.textContent = replaceNames(text);
+            
+            entry.appendChild(speakerContainer);
+            entry.appendChild(textEl);
+            
+            return entry;
+        }
+        
+        // Handle option selection
+        function selectOption(option, currentLines) {
+            // Add current lines to history
+            currentLines.forEach(line => {
+                dialogueHistory.push({
+                    speaker: line.speaker,
+                    text: line.text,
+                    className: mapSpeaker(line.speaker)
+                });
+            });
+            
+            // Add selected option to last history entry
+            if (dialogueHistory.length > 0) {
+                dialogueHistory[dialogueHistory.length - 1].selectedOption = option.text;
+            }
+            
+            // Move to next node
+            if (option.next) {
+                currentNodeId = option.next;
+                currentLineIndex = 0; // Reset line index for new node
+            } else {
+                currentNodeId = null; // End of dialogue
+            }
+            
+            renderDialogue();
+        }
+        
+        // Handle clicks on dialogue container to advance
+        document.getElementById('dialogue-container').addEventListener('click', (e) => {
+            // Don't advance if clicking on a button
+            if (e.target.tagName === 'BUTTON') return;
+            advanceDialogue();
+        });
+        
+        // Initialize
+        window.addEventListener('message', (event) => {
+            if (event.data.type === 'init-town') {
+                // Receive character names from parent
+                if (event.data.characterNames) {
+                    characterNames = event.data.characterNames;
+                }
+                
+                // Receive current stage/level from parent
+                if (event.data.currentLevel !== undefined && event.data.currentLevel !== null) {
+                    currentLevel = event.data.currentLevel;
+                }
+                
+                // Update town image for current level
+                updateTownImage();
+                
+                // Reset dialogue state
+                currentNodeId = 'start';
+                currentLineIndex = 0;
+                dialogueHistory = [];
+                loadDialogue();
+            }
+        });
+        
+        // Close button
+        document.getElementById('close-btn').addEventListener('click', () => {
+            window.parent.postMessage('close-town', '*');
+        });
+        
+        // Load dialogue on page load as fallback
+        loadDialogue();
+        
+        // Also update town image on initial load (using default level 1)
+        updateTownImage();
+    </script>
+</body>
+</html>

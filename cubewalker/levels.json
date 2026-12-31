@@ -1,0 +1,317 @@
+{
+  "0": {
+    "cubeSize": 2,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 }
+    ],
+    "redTeam": [],
+    "items": {
+      "coins": 0,
+      "books": 0,
+      "potions": 0
+    },
+    "noMerchants": true,
+    "noBuildingCubes": true,
+    "introLevel": true
+  },
+  "1": {
+    "cubeSize": 3,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 }
+    ],
+    "redTeam": [
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 0, "maxHP": 90, "attackPower": 20 }
+    ],
+    "items": {
+      "coins": 2,
+      "books": 1,
+      "potions": 0
+    }
+  },
+  "2": {
+    "cubeSize": 4,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 }
+    ],
+    "redTeam": [
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 0, "v": 1, "maxHP": 120, "attackPower": 35 }
+    ],
+    "items": {
+      "coins": 5,
+      "books": 2,
+      "potions": 2
+    }
+  },
+  "3": {
+    "cubeSize": 5,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "-Z", "u": 0, "v": -1, "maxHP": 60, "attackPower": 0 }
+    ],
+    "items": {
+      "coins": 2,
+      "books": 2,
+      "potions": 8
+    }
+  },
+  "4": {
+    "cubeSize": 6,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 }
+    ],
+    "items": {
+      "coins": 4,
+      "books": 3,
+      "potions": 5
+    }
+  },
+  "5": {
+    "cubeSize": 7,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 }
+    ],
+    "items": {
+      "coins": 6,
+      "books": 2,
+      "potions": 4
+    }
+  },
+  "6": {
+    "cubeSize": 8,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 }
+    ],
+    "items": {
+      "coins": 8,
+      "books": 4,
+      "potions": 6
+    }
+  },
+  "7": {
+    "cubeSize": 9,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": 2, "v": 2, "maxHP": 120, "attackPower": 35 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 2, "v": 2, "maxHP": 70, "attackPower": 25 }
+    ],
+    "items": {
+      "coins": 7,
+      "books": 3,
+      "potions": 8
+    }
+  },
+  "8": {
+    "cubeSize": 10,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": 2, "v": 2, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": -2, "v": 2, "maxHP": 70, "attackPower": 25 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": -2, "v": 2, "maxHP": 90, "attackPower": 20 }
+    ],
+    "items": {
+      "coins": 10,
+      "books": 5,
+      "potions": 7
+    }
+  },
+  "9": {
+    "cubeSize": 11,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": 2, "v": 2, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": -2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": 3, "v": 1, "maxHP": 90, "attackPower": 20 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": -2, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": 3, "v": 1, "maxHP": 120, "attackPower": 35 }
+    ],
+    "items": {
+      "coins": 9,
+      "books": 4,
+      "potions": 10
+    }
+  },
+  "10": {
+    "cubeSize": 12,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": 2, "v": 2, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": -2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": 3, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": -3, "v": 1, "maxHP": 120, "attackPower": 35 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": -2, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": 3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": -3, "v": 1, "maxHP": 120, "attackPower": 35 }
+    ],
+    "items": {
+      "coins": 12,
+      "books": 6,
+      "potions": 8
+    }
+  },
+  "11": {
+    "cubeSize": 13,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": 2, "v": 2, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": -2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": 3, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": -3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 3, "maxHP": 70, "attackPower": 25 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": -2, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": 3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": -3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 3, "maxHP": 60, "attackPower": 30 }
+    ],
+    "items": {
+      "coins": 11,
+      "books": 5,
+      "potions": 12
+    }
+  },
+  "12": {
+    "cubeSize": 14,
+    "blueTeam": [
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "+Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "+Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MEDICAT", "unitClass": "HEALER", "face": "+Z", "u": 0, "v": 2, "maxHP": 60, "attackPower": 0 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 2, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": -2, "v": 0, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": 2, "v": 2, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": -2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": 3, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "+Z", "u": -3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "+Z", "u": 0, "v": 3, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "+Z", "u": 3, "v": 3, "maxHP": 90, "attackPower": 20 }
+    ],
+    "redTeam": [
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 0, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": 1, "v": 1, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": -1, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 0, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": 2, "v": 0, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": -2, "v": 0, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "MOUSE_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 2, "v": 2, "maxHP": 70, "attackPower": 25 },
+      { "meshType": "RIZARD_ROGUE", "unitClass": "ROGUE", "face": "-Z", "u": -2, "v": 2, "maxHP": 90, "attackPower": 20 },
+      { "meshType": "APE_TANK", "unitClass": "TANK", "face": "-Z", "u": 3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "BOARBARIAN", "unitClass": "TANK", "face": "-Z", "u": -3, "v": 1, "maxHP": 120, "attackPower": 35 },
+      { "meshType": "HEDGEY_WIZARD", "unitClass": "WIZARD", "face": "-Z", "u": 0, "v": 3, "maxHP": 60, "attackPower": 30 },
+      { "meshType": "ROGUE_PIG", "unitClass": "ROGUE", "face": "-Z", "u": 3, "v": 3, "maxHP": 90, "attackPower": 20 }
+    ],
+    "items": {
+      "coins": 14,
+      "books": 7,
+      "potions": 10
+    }
+  }
+}

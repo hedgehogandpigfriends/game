@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flipside • a Hedgehog and Pig Friends™ game</title>
+    <meta name="description" content="Play Flipside (Classic and Cubewalker) right in your browser — a turn-based tactics game from Hedgehog and Pig Friends™. Get Flipside for Android on Google Play: totally free, no ads, and it has a story!">
+    <link rel="canonical" href="https://game.hedgehogandpigfriends.com/">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://game.hedgehogandpigfriends.com/">
+    <meta property="og:site_name" content="Hedgehog and Pig Friends™">
+    <meta property="og:title" content="Flipside • a Hedgehog and Pig Friends™ game">
+    <meta property="og:description" content="Play Flipside (Classic and Cubewalker) in your browser! Also available on Google Play for Android: totally free, no ads, and it has a story.">
+    <meta property="og:image" content="https://game.hedgehogandpigfriends.com/og-image.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Flipside • a Hedgehog and Pig Friends™ game">
+    <meta name="twitter:description" content="Play Flipside (Classic and Cubewalker) in your browser! Also on Google Play for Android: totally free, no ads, and it has a story.">
+    <meta name="twitter:image" content="https://game.hedgehogandpigfriends.com/og-image.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Instructions Overlay (hidden by default, click logo to show) -->
+    <div id="instructions-overlay" class="instructions-overlay hidden">
+        <div class="instructions-card" id="instructions-page-1">
+            <h2>How to Play</h2>
+            <p><strong>Goal:</strong> Flip every unit to blue (CPU is red).</p>
+            <p><strong>Tanks:</strong> Melee attacks or destroy blocks</p>
+            <p><strong>Wizards:</strong> Range attacks or make blocks</p>
+            <p><strong>Rogues:</strong> Melee and ranged attacks and scale blocks</p>
+            <p><strong>Healers:</strong> Heal allies (cannot heal self)</p>
+            <p>Tap a unit, then tap a highlighted tile/target to move or attack.</p>
+            <p><strong>Units block:</strong> No moving through units, no shooting through units.</p>
+            <p>Step on inkwells to heal.</p>
+            <div class="tap-hint">tap anywhere</div>
+        </div>
+        <div class="instructions-card" id="instructions-page-2" style="display: none;">
+            <h2>Unit Classes</h2>
+            <p><strong>Rogue:</strong> Melee + ranged (arrow); can stand on wall cubes.</p>
+            <p><strong>Tank:</strong> Melee; destroys wall cubes.</p>
+            <p><strong>Wizard:</strong> Ranged; creates wall cubes.</p>
+            <p><strong>Healer:</strong> Heals allies +10% HP; cannot heal self.</p>
+            <div class="tap-hint">tap anywhere</div>
+            <div class="instructions-footer"><a href="https://play.google.com/store/apps/details?id=ai.agent1c.flipside" target="_blank" rel="noopener noreferrer">Get Flipside for Android on Google Play</a> (free, no ads, with a story!) • <a href="https://hedgehogandpigfriends.com" target="_blank" rel="noopener noreferrer">Hedgehog and Pig Friends™</a></div>
+            <div class="instructions-footer">Created with <a href="https://berrry.app" target="_blank" rel="noopener noreferrer">🍓 Berrry Computer</a></div>
+        </div>
+    </div>
+
+    <!-- Thanks / Loss Overlay -->
+    <div id="thanks-overlay" class="instructions-overlay hidden">
+        <div class="instructions-card">
+            <h2>thanks for playing!</h2>
+            <p>I made this game in 24 hours based on a dream I had.</p>
+            <p>hope you enjoyed it!</p>
+            <p>follow me on X: <a href="https://x.com/decentricity" target="_blank" rel="noopener noreferrer">@decentricity</a></p>
+            <div class="tap-hint">tap anywhere</div>
+        </div>
+    </div>
+
+    <!-- Cubewalker Iframe -->
+    <iframe id="cubewalker-iframe" src="" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 10002;"></iframe>
+
+    <!-- Minigame Iframe -->
+    <iframe id="minigame-iframe" src="minigame.html" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 10001; overflow-y: auto;"></iframe>
+
+    <!-- Town Iframe -->
+    <iframe id="town-iframe" src="town.html" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; border: none; z-index: 10001; overflow-y: auto;"></iframe>
+
+    <div id="hud">
+        <div id="hud-left">
+            <div id="logo-container">
+                <img src="https://decentricity.github.io/flipside_ink_vertical.jpg" alt="flipside.ink" id="game-logo" loading="lazy">
+            </div>
+            <div id="turn-info">
+                <div id="turn-indicator">BLUE TURN</div>
+                <div id="round-counter">Round: 1</div>
+            </div>
+        </div>
+        <div id="hud-right">
+            <button id="eye-btn" class="info-btn" title="Toggle Health Bars">👁</button>
+            <button id="info-btn" class="info-btn" title="Instructions">ⓘ</button>
+            <button id="add-friend-btn" class="info-btn mp-hide arcade-only" title="Add Friend">+👩🏼‍🤝‍👩🏻</button>
+            <button id="end-turn-btn" class="btn-primary">END TURN</button>
+        </div>
+    </div>
+
+    <div id="game-container">
+        <div id="scene-container"></div>
+        
+        <div id="right-panel" style="display: none;">
+            <div class="panel-section">
+                <h3>Unit Status</h3>
+                <div id="unit-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Orbit Joystick (bottom left) - HIDDEN -->
+    <div id="orbit-joystick" style="display: none;">
+        <div id="joystick-outer">
+            <div id="joystick-inner"></div>
+        </div>
+        <div class="joystick-label">ORBIT</div>
+    </div>
+
+    <!-- Zoom Slider (bottom middle) -->
+    <div id="zoom-control">
+        <div class="zoom-label">ZOOM</div>
+        <input type="range" id="zoom-slider" min="0.5" max="2.0" step="0.05" value="1.0">
+        <div class="zoom-buttons">
+            <button id="zoom-out-btn" class="zoom-btn">−</button>
+            <button id="zoom-in-btn" class="zoom-btn">+</button>
+        </div>
+    </div>
+
+    <!-- Attack Mode Selector (appears when unit selected) -->
+    <div id="attack-mode-selector" style="display: none;">
+        <div class="attack-mode-title">SELECT ATTACK</div>
+        <button id="melee-attack-btn" class="attack-mode-btn">
+            <span class="attack-icon">⚔</span>
+            <span class="attack-label">MELEE</span>
+        </button>
+        <button id="ranged-attack-btn" class="attack-mode-btn">
+            <span class="attack-icon">🏹</span>
+            <span class="attack-label">RANGED</span>
+        </button>
+    </div>
+
+    <!-- Event Log at Bottom (hidden but preserved) -->
+    <div id="event-log-container" style="display: none;">
+        <div id="event-log"></div>
+    </div>
+
+    <!-- Unit Selection Footer -->
+    <div id="unit-selection-footer">
+        <button id="inventory-btn" class="inventory-btn" title="Team Inventory">🎒</button>
+        <div id="unit-cards-container"></div>
+    </div>
+
+    <!-- Inventory Box -->
+    <div id="inventory-box" class="inventory-box" style="display: none;">
+        <div class="inventory-title">TEAM INVENTORY</div>
+        <div class="inventory-coins">🪙: <span class="inventory-coin-count">0</span></div>
+        <div class="inventory-book-grid">
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+            <div class="book-slot"></div>
+        </div>
+    </div>
+
+    <div id="controls" style="display: none;">
+        <button id="reset-btn" class="btn-danger">Reset Match</button>
+        <label class="checkbox-label">
+            <input type="checkbox" id="show-ranges" checked>
+            Show Ranges
+        </label>
+        <div id="coord-display">Hover: --</div>
+    </div>
+
+    <div id="game-over-overlay" style="display: none;">
+        <div id="game-over-content">
+            <h1 id="winner-text">BLUE WINS!</h1>
+            <p id="victory-condition">All units controlled!</p>
+            <button id="play-again-btn" class="btn-primary">Play Again</button>
+        </div>
+    </div>
+
+    <div id="unit-health-bars"></div>
+
+    <!-- Game Mode Selection Dialog -->
+    <div id="game-mode-dialog" class="instructions-overlay hidden">
+        <div class="instructions-card game-mode-card">
+            <h2>WELCOME TO THE FLIPSIDE!</h2>
+            <div class="game-mode-characters">
+                <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hedgey Wizard" class="game-mode-sprite" draggable="false">
+                <img src="https://decentricity.github.io/roguepig_color.png" alt="Rogue Pig" class="game-mode-sprite" draggable="false">
+                <img src="https://decentricity.github.io/boarbarian_color.png" alt="Boarbarian" class="game-mode-sprite" draggable="false">
+            </div>
+            <p class="game-mode-subtitle">Which game mode would you prefer?</p>
+            <div class="game-mode-buttons">
+                <div class="game-mode-row">
+                    <button class="game-mode-btn arcade-btn" onclick="selectGameMode('arcade')">Arcade</button>
+                    <button class="game-mode-btn story-btn" onclick="selectGameMode('story')">Story</button>
+                </div>
+                <button class="game-mode-btn multiplayer-btn" onclick="selectGameMode('multiplayer')">Multiplayer</button>
+            </div>
+            <div class="game-mode-experimental-divider"></div>
+            <button class="game-mode-btn experimental-btn" onclick="loadCubewalker()">
+                <span class="experimental-title">Try Cubewalker</span>
+                <span class="experimental-label">(3D Cube • Experimental)</span>
+            </button>
+            <div class="hpf-promo-footer">
+                <a class="play-store-promo" href="https://play.google.com/store/apps/details?id=ai.agent1c.flipside" target="_blank" rel="noopener noreferrer">
+                    <span class="play-store-badge">▶ Google Play</span>
+                    <span class="play-store-text">Get Flipside for Android on Google Play: totally free, no ads, and it has a story!</span>
+                </a>
+                <a class="hpf-home-link" href="https://hedgehogandpigfriends.com" target="_blank" rel="noopener noreferrer">← Hedgehog and Pig Friends™</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multiplayer Win/Loss Dialog -->
+    <div id="mp-result-dialog" class="instructions-overlay hidden">
+        <div class="instructions-card mp-result-card">
+            <h2 id="mp-result-title">YOU WON!</h2>
+            <img id="mp-result-image" src="" alt="" class="mp-result-image" draggable="false">
+            <p id="mp-result-text"></p>
+            <button id="mp-result-continue-btn" class="btn-primary">Continue</button>
+        </div>
+    </div>
+
+    <!-- Invite Modal -->
+    <div id="invite-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,.6); z-index:99999; overflow-y:auto;">
+        <div style="max-width:520px; margin:5vh auto; background:#111; color:#fff; padding:20px; border-radius:12px;">
+            <div style="font-weight:700; margin-bottom:8px; font-size:18px; text-align:center;">🎮 invite a friend</div>
+            <div style="font-size:13px; opacity:.85; margin-bottom:12px; text-align:center;">send this link to player 2 (red team)</div>
+            
+            <!-- QR Code Display with Character Images -->
+            <div id="invite-qr-container" style="display:flex; justify-content:center; align-items:center; margin-bottom:16px; gap:12px;">
+                <img src="https://decentricity.github.io/roguepig_color.png" alt="Rogue Pig" style="width:60px; height:60px; image-rendering:pixelated; object-fit:contain;">
+                <div id="invite-qr-code" style="background:#fff; padding:12px; border-radius:8px; display:inline-block;">
+                    <canvas id="invite-qr-canvas" width="200" height="200"></canvas>
+                </div>
+                <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hedgey Wizard" style="width:60px; height:60px; image-rendering:pixelated; object-fit:contain;">
+            </div>
+            <div style="font-size:11px; opacity:.7; text-align:center; margin-bottom:12px;">☝️ player 2 can scan this QR code</div>
+            
+            <!-- URL Input -->
+            <div style="font-size:11px; opacity:.7; margin-bottom:4px;">or copy/share this link:</div>
+            <input id="invite-link-input" style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#000; color:#fff; font-size:12px;" readonly />
+            <div style="display:flex; gap:8px; margin-top:12px; justify-content:center;">
+                <button id="invite-copy-btn" class="btn-primary">copy link</button>
+                <button id="invite-close-btn" class="btn-secondary" style="padding:10px 24px; font-size:14px; font-weight:600; font-family:Georgia,serif; border:1.5px solid #666; border-radius:6px; cursor:pointer; background:#444; color:#fff;">close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Multiplayer Debug Overlay (hidden by default, toggle via logo click) -->
+    <div id="mp-debug" style="display:none; position:fixed; left:8px; right:8px; bottom:8px; max-height:40vh; overflow:auto; background:rgba(0,0,0,0.88); color:#fff; padding:10px; border-radius:12px; font:12px/1.35 monospace; white-space:pre-wrap; z-index:100000;"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('inventory-btn').addEventListener('click', () => {
+            if (typeof toggleInventory === 'function') {
+                toggleInventory();
+            }
+        });
+    </script>
+</body>
+</html>

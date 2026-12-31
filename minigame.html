@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html, body {
+            min-height: 100%;
+            overflow-y: auto;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: #e8ddd0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px),
+                repeating-linear-gradient(90deg, transparent, transparent 2px, rgba(139, 115, 85, 0.03) 2px, rgba(139, 115, 85, 0.03) 4px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 20px;
+            padding-bottom: 40px;
+        }
+        
+        .minigame-container {
+            max-width: 600px;
+            width: 100%;
+            background: #f5ebe0;
+            background-image: 
+                repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(139, 115, 85, 0.05) 1px, rgba(139, 115, 85, 0.05) 2px);
+            border: 3px solid #4a3520;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .frok-image {
+            max-width: 200px;
+            width: 100%;
+            height: auto;
+            margin-bottom: 30px;
+            image-rendering: pixelated;
+        }
+        
+        h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            font-weight: 700;
+            color: #4a3520;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        p {
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+        
+        .class-selector {
+            margin: 30px 0;
+        }
+        
+        .class-selector label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #4a3520;
+        }
+        
+        .class-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            font-family: 'Georgia', serif;
+            border: 2px solid #4a3520;
+            border-radius: 8px;
+            background: #fff;
+            color: #1a1a1a;
+            cursor: pointer;
+        }
+        
+        .class-selector select:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .section-divider {
+            margin: 20px 0 10px 0;
+            padding-top: 15px;
+            border-top: 2px dashed #8b7355;
+            font-family: 'Caveat', cursive;
+            font-size: 18px;
+            font-weight: 600;
+            color: #4a3520;
+        }
+        
+        .upgrade-btn {
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            border: 2px solid #4a3520;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #4a3520;
+            color: #f5ebe0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: none;
+            letter-spacing: 0.5px;
+        }
+        
+        .upgrade-btn:hover:not(:disabled):not(.greyed-out) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            background: #3a2510;
+        }
+        
+        .upgrade-btn:active:not(:disabled):not(.greyed-out) {
+            transform: translateY(0);
+        }
+        
+        .upgrade-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .upgrade-btn.greyed-out {
+            opacity: 0.4;
+            cursor: not-allowed;
+            background: #888;
+            border-color: #888;
+        }
+        
+        .upgrade-btn.book-btn {
+            background: #2d5a27;
+            border-color: #2d5a27;
+        }
+        
+        .upgrade-btn.book-btn:hover:not(:disabled):not(.greyed-out) {
+            background: #1d4a17;
+        }
+        
+        .upgrade-btn.book-btn.greyed-out {
+            background: #888;
+            border-color: #888;
+        }
+        
+        .upgrade-btn.coin-btn {
+            background: #b8860b;
+            border-color: #8b6914;
+        }
+        
+        .upgrade-btn.coin-btn:hover:not(:disabled):not(.greyed-out) {
+            background: #9a7209;
+        }
+        
+        .close-btn {
+            padding: 12px 30px;
+            font-size: 14px;
+            font-weight: 600;
+            font-family: 'Georgia', serif;
+            border: 2px solid #888;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #888;
+            color: #f5ebe0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 10px;
+        }
+        
+        .close-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            background: #666;
+        }
+        
+        .close-btn:active {
+            transform: translateY(0);
+        }
+        
+        .error-message {
+            color: #7f1d1d;
+            font-size: 14px;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="minigame-container">
+        <!-- Merchant Frok content (Roam Mode OFF) -->
+        <div id="frok-content">
+            <img src="https://decentricity.github.io/merchantfrok.png" alt="Merchant Frok" class="frok-image" id="frok-image">
+            <h1>MERCHANT FROK</h1>
+            <p id="intro-text">henlo. imma wassie merchant. not a frok btw. (ignore le title bar). choose one:</p>
+            
+            <div class="class-selector">
+                <label for="target-class">select target class (blue team only):</label>
+                <select id="target-class">
+                    <option value="">-- choose class --</option>
+                    <option value="wizard">wizard</option>
+                    <option value="tank">tank</option>
+                    <option value="rogue">rogue</option>
+                    <option value="healer">healer</option>
+                </select>
+            </div>
+            
+            <div class="button-container">
+                <button class="upgrade-btn" id="attack-btn" disabled>
+                    risk <span id="risk-atk">25</span>% of yer HP fer 1.5x <span id="class-atk">class</span> attak power iwo?
+                </button>
+                <button class="upgrade-btn" id="maxhp-btn" disabled>
+                    risk <span id="risk-hp">25</span>% of yer HP fer 1.5x <span id="class-hp">class</span> max HP aw?
+                </button>
+            </div>
+        </div>
+        
+        <!-- Merchant Maru content (Roam Mode ON) -->
+        <div id="maru-content" class="hidden">
+            <h1>MERCHANT MARU</h1>
+            <img src="https://decentricity.github.io/merchantmaru.png" alt="Merchant Maru" class="frok-image">
+            <p>よこそう!</p>
+            <p>I sell tings. Please be my friend!</p>
+            
+            <div class="button-container" id="maru-buttons">
+                <button class="upgrade-btn coin-btn hidden" id="maru-universal-coin-btn">
+                    Buy UNIVERSAL upgrade (+5% attack and +5% max HP) fer 10 🪙 :3
+                </button>
+                
+                <button class="upgrade-btn book-btn hidden" id="maru-green-book-btn">
+                    Trade 1 Green Book n get HEALER +25% power & +25% max HP aw
+                </button>
+                
+                <button class="upgrade-btn book-btn hidden" id="maru-purple-book-btn">
+                    Trade 1 Purple Book n get WIZARD +25% power & +25% max HP aw
+                </button>
+                
+                <button class="upgrade-btn book-btn hidden" id="maru-yellow-book-btn">
+                    Trade 1 Yellow Book n get ROGUE +25% power & +25% max HP aw
+                </button>
+                
+                <button class="upgrade-btn book-btn hidden" id="maru-orange-book-btn">
+                    Trade 1 Orange Book n get TANK +25% power & +25% max HP aw
+                </button>
+                
+                <button class="upgrade-btn book-btn hidden" id="maru-white-book-btn">
+                    Trade 1 White Book n get UNIVERSAL +10% max HP for evry unit aw
+                </button>
+                
+                <button class="upgrade-btn book-btn hidden" id="maru-black-book-btn">
+                    Trade 1 Black Book n get +10% Power for evry unit aw
+                </button>
+                
+                <p id="maru-no-items" class="hidden" style="color: #888; font-style: italic;">You don't have any coins or books to trade...</p>
+            </div>
+        </div>
+        
+        <button class="close-btn" id="close-btn">LEAVE</button>
+    </div>
+    
+    <script src="minigame.js"></script>
+</body>
+</html>
