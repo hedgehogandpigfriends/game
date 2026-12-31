@@ -4100,19 +4100,19 @@ function openTown(activeUnit) {
     if (!iframe) return;
     
     // Get character names - prioritize the special named characters (first created of each type)
-    // These are the story protagonists: Hedgey (wizard), Grön (rogue), Boarbarian (tank)
+    // These are the story protagonists: Hitomi / Hedgey Wizard (wizard), Grön the Pig (rogue), Boarbarian (tank)
     const characterNames = {
         tank: 'Boarbarian',
-        wizard: 'Hedgey',
-        rogue: 'Grön'
+        wizard: 'Hitomi',
+        rogue: 'Grön the Pig'
     };
     
     // In Story Mode, always use the canonical protagonist names
     // These names are set when the first unit of each type is created
     if (selectedGameMode === 'story') {
         // The special characters always have these names in Story Mode
-        characterNames.wizard = 'Hedgey';
-        characterNames.rogue = 'Grön';
+        characterNames.wizard = 'Hitomi';
+        characterNames.rogue = 'Grön the Pig';
         characterNames.tank = 'Boarbarian';
     } else {
         // For non-story modes, find blue team units and get their display names
@@ -6626,7 +6626,7 @@ function showMultiplayerResultDialog(won, onContinue) {
         title.textContent = 'YOU WON!';
         title.className = 'won';
         image.src = 'https://decentricity.github.io/roguepig_color.png';
-        image.alt = 'Rogue Pig';
+        image.alt = 'Grön the Pig';
         text.textContent = `Wins: ${gameState.playerRole === 'blue' ? gameState.blueWins : gameState.redWins}`;
     } else {
         title.textContent = 'YOU LOST!';
@@ -8612,7 +8612,7 @@ function showItchMultiplayerDialog() {
     
     card.innerHTML = `
         <h2 style="font-family: 'Caveat', cursive; font-size: 36px; font-weight: 700; color: #4a3520; margin-bottom: 20px;">Hi Fren</h2>
-        <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hedgey Wizard" style="width: 120px; height: 120px; image-rendering: pixelated; margin-bottom: 20px;">
+        <img src="https://decentricity.github.io/hedgeywizard_color.png" alt="Hitomi, Hedgey Wizard" style="width: 120px; height: 120px; image-rendering: pixelated; margin-bottom: 20px;">
         <p style="font-size: 16px; line-height: 1.6; color: #1a1a1a; margin-bottom: 8px;">
             Flipside Multiplayer is only available on <a href="https://flipside.ink" target="_blank" style="color: #4a3520; font-weight: 600;">Flipside.ink</a>!
         </p>
@@ -9574,9 +9574,9 @@ function createUnit(className, team, gridX, gridY) {
         // Check if this is the first wizard ever created in this run
         if (firstWizardId === null) {
             isHedgeyWizard = true;
-            // In Story Mode, first wizard is permanently named "Hedgey"
+            // In Story Mode, first wizard unit/class name stays "Hedgey Wizard"
             if (selectedGameMode === 'story') {
-                displayName = 'Hedgey';
+                displayName = 'Hedgey Wizard';
             } else {
                 displayName = wizardNameData.name;
             }

@@ -816,8 +816,8 @@ UPDATE LOOP PIPELINE (see animate() function):
     let level0DialogIndex = 0;
     let level0IntroTimeoutId = null;
     const LEVEL_0_FALLBACK_DIALOG = [
-        "Mom, where are you, Mom?",
-        "I found your hat, mom.",
+        "Hedgey Mama, where are you?",
+        "I found your hat, Hedgey Mama.",
         "Oh no, I think she got flipped."
     ];
 
@@ -1932,7 +1932,7 @@ UPDATE LOOP PIPELINE (see animate() function):
         const balloon = document.createElement('div');
         balloon.className = 'dialog-balloon level0-intro-balloon';
         balloon.innerHTML = `
-            <div class="dialog-speaker">Hedgey Wizard</div>
+            <div class="dialog-speaker">Hitomi</div>
             <div class="dialog-text">${line}</div>
         `;
         
@@ -2601,8 +2601,16 @@ UPDATE LOOP PIPELINE (see animate() function):
         const balloon = document.createElement('div');
         balloon.className = 'dialog-balloon';
         
-        // Format speaker name for display
-        const displayName = speakerName ? speakerName.charAt(0).toUpperCase() + speakerName.slice(1) : '';
+        // Format speaker name for display (character names, not class ids)
+        const speakerDisplayNames = {
+            wizard: 'Hitomi',
+            rogue: 'Grön the Pig',
+            tank: 'Boarbarian'
+        };
+        const speakerKey = speakerName ? speakerName.toLowerCase() : '';
+        const displayName = speakerName
+            ? (speakerDisplayNames[speakerKey] || (speakerName.charAt(0).toUpperCase() + speakerName.slice(1)))
+            : '';
         
         if (options) {
             // Options dialog
@@ -11324,8 +11332,8 @@ UPDATE LOOP PIPELINE (see animate() function):
     };
 
     const unitDisplayNames = {
-        'hedgeyWizard': 'Hedgey',
-        'roguePig': 'Rogue Pig',
+        'hedgeyWizard': 'Hedgey Wizard',
+        'roguePig': 'Grön',
         'boarbarian': 'Boarbarian',
         'mouseWizard': 'Mouse Wiz',
         'rizardRogue': 'Rizard',
@@ -11918,7 +11926,7 @@ UPDATE LOOP PIPELINE (see animate() function):
         ];
         
         // Create custom level config
-        // Blue team: Hedgey Wizard, Rogue Pig, Boarbarian
+        // Blue team: Hitomi / Hedgey Wizard, Grön the Pig, Boarbarian
         // Red team: 3 random units
         customLevelConfig = {
             cubeSize: cubeSize,

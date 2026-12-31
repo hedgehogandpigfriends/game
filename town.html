@@ -244,9 +244,9 @@
     <script>
         // Character names (will be populated from parent)
         let characterNames = {
-            tank: 'Tank',
-            wizard: 'Wizard',
-            rogue: 'Rogue'
+            tank: 'Boarbarian',
+            wizard: 'Hitomi',
+            rogue: 'Grön the Pig'
         };
         
         // Character sprite URLs
@@ -503,7 +503,7 @@
                 const spriteImg = document.createElement('img');
                 spriteImg.className = 'dialogue-sprite';
                 spriteImg.src = characterSprites[speaker];
-                spriteImg.alt = speaker;
+                spriteImg.alt = characterNames[speaker] || speaker;
                 spriteImg.draggable = false;
                 speakerContainer.appendChild(spriteImg);
             }
